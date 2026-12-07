@@ -50,17 +50,14 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .btn.line:hover{background:rgba(255,255,255,.12)}
 .btn.blue{background:var(--blue);color:#fff}
 .btn.blue:hover{background:var(--navy)}
-.hero{background:radial-gradient(900px 500px at 85% 0,#1c3d9c 0,transparent 60%),var(--navy);color:#fff;padding:72px 0 120px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero{background:linear-gradient(90deg,rgba(7,22,55,.94) 0%,rgba(7,22,55,.84) 48%,rgba(7,22,55,.48) 100%),url("assets/gedung-sekolah.jpg") center 52%/cover no-repeat;color:#fff;padding:96px 0 132px}
+.hero .wrap{display:block}
+.hero .wrap>div:first-child{max-width:760px}
 .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 16px;border-radius:999px;font-weight:600;font-size:.88rem;margin-bottom:22px}
 .tag b{color:var(--gold)}
 .hero h1{font-size:clamp(2.4rem,5.4vw,3.9rem);font-weight:800;margin-bottom:.4em}
 .hero p{color:#cdd8f6;font-size:1.1rem;max-width:52ch}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.frame{position:relative}
-.frame::before{content:"";position:absolute;inset:22px -18px -18px 22px;border-radius:26px;background:var(--gold)}
-.frame img{position:relative;display:block;width:100%;aspect-ratio:700/368;object-fit:cover;border-radius:26px;border:6px solid #fff}
-.frame figcaption{position:absolute;left:-14px;bottom:26px;background:#fff;color:var(--navy);font-weight:700;font-size:.85rem;padding:10px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(11,31,77,.18);margin-top:-64px;position:relative;z-index:2}
 .stats div{padding:26px 20px;text-align:center;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.35}
 .stats div+div{border-left:1px solid var(--line)}
@@ -129,7 +126,7 @@ footer a:hover{color:var(--gold)}
   .hero .wrap,.data,.head,.loc,footer .wrap,.misi{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
-  .hero{padding:48px 0 100px}.frame{margin-right:18px}
+  .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/gedung-sekolah.jpg") center/cover no-repeat}
   .avatar{max-width:220px;font-size:3.5rem}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
@@ -168,10 +165,6 @@ footer a:hover{color:var(--gold)}
       <p>SD Negeri 133 Palembang berada di Kelurahan Kebun Bunga, Kecamatan Sukarami. Kami mengajak murid unggul dalam prestasi, beriman, berbudi luhur, dan peduli lingkungan.</p>
       <div class="btns"><a class="btn gold" href="#ppdb">Info pendaftaran</a><a class="btn line" href="#kontak">Lokasi sekolah</a></div>
     </div>
-    <figure class="frame" style="margin:0">
-      <img src="assets/gedung-sekolah.jpg" width="700" height="368" alt="Gedung SD Negeri 133 Palembang dengan papan visi dan misi di depannya">
-      <figcaption>Gedung SD Negeri 133 Palembang</figcaption>
-    </figure>
   </div>
 </div>
 
