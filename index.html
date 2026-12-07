@@ -67,12 +67,21 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .visi h3{color:var(--gold);font-size:1rem;text-transform:none}
 .visi p{font-size:1.35rem;line-height:1.5;font-weight:600;margin:0;position:relative;z-index:1}
 .misi{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;counter-reset:m}
-.misi li{counter-increment:m;display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.misi li{counter-increment:m;display:flex;align-items:flex-start;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
 .misi li::before{content:counter(m);flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,31,77,.12)}
-.card p{color:var(--muted);margin:0;font-size:.96rem}
+.goal-grid,.program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.goal-card,.program-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 30px rgba(11,31,77,.05)}
+.goal-card h3{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.goal-card ol,.program-card ol{margin:0;padding-left:1.35rem}
+.goal-card li+li,.program-card li+li{margin-top:10px}
+.goal-number,.program-number{flex:none;width:40px;height:40px;border-radius:13px;background:rgba(29,78,216,.1);color:var(--accent);display:grid;place-items:center;font-size:.9rem;font-weight:800}
+.program-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.program-heading h3{margin:6px 0 0}
+.program-card ul{margin:10px 0 0;padding-left:1.2rem}
+.program-card ul.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.program-card ul.events li{margin:0}
+.program-note{margin-top:14px;padding:13px 15px;border-radius:14px;background:var(--alt);color:var(--muted);font-size:.92rem}
+.program-note b{color:var(--ink)}
 .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;background:rgba(29,78,216,.1);color:var(--accent)}
 .data{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:32px;align-items:start}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
@@ -117,22 +126,21 @@ footer a:hover{color:var(--gold)}
 .gallery-card{margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(11,31,77,.08)}
 .gallery-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .gallery-card figcaption{padding:18px 20px;font-weight:700}
-@media (max-width:1100px){
+@media (max-width:1280px){
   .burger{display:block}
   nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px 24px 22px;border-bottom:1px solid var(--line)}
   nav.open{display:flex}nav a.cta{margin:8px 0 0;text-align:center}
 }
 @media (max-width:900px){
-  .hero .wrap,.data,.head,.loc,footer .wrap,.misi{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr 1fr}
+  .data,.head,.loc,footer .wrap,.misi{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
   .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/gedung-sekolah.jpg") center/cover no-repeat}
   .avatar{max-width:220px;font-size:3.5rem}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
 }
-@media (max-width:650px){.cards,.gallery-grid{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid{grid-template-columns:1fr}.program-card ul.events{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -152,7 +160,7 @@ footer a:hover{color:var(--gold)}
   <div class="wrap">
     <a class="brand" href="#atas"><span class="mark"><svg class="i" style="width:26px;height:26px"><use href="#book"/></svg></span><span>SD Negeri 133 Palembang<small>Kecamatan Sukarami</small></span></a>
     <button class="burger" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
-    <nav id="nv" aria-label="Menu utama"><a href="#tentang">Visi misi</a><a href="#program">Program</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar</a><a href="#galeri">Galeri</a><a href="#sambutan">Kepala sekolah</a><a href="#kontak">Lokasi</a><a class="cta" href="#ppdb">Info pendaftaran</a></nav>
+    <nav id="nv" aria-label="Menu utama"><a href="#tentang">Visi &amp; misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar</a><a href="#galeri">Galeri</a><a href="#sambutan">Kepala sekolah</a><a href="#kontak">Lokasi</a><a class="cta" href="#ppdb">Info pendaftaran</a></nav>
   </div>
 </header>
 
@@ -162,7 +170,7 @@ footer a:hover{color:var(--gold)}
     <div>
       <span class="tag"><b>●</b> Terakreditasi B · Sekolah Negeri</span>
       <h1>Membangun generasi yang cerdas dan berakhlak.</h1>
-      <p>SD Negeri 133 Palembang berada di Kelurahan Kebun Bunga, Kecamatan Sukarami. Kami mengajak murid unggul dalam prestasi, beriman, berbudi luhur, dan peduli lingkungan.</p>
+      <p>SD Negeri 133 Palembang mendampingi peserta didik agar beriman dan bertakwa, berwawasan kebangsaan, berperilaku hidup sehat, serta mampu berkomunikasi dengan santun dan percaya diri.</p>
       <div class="btns"><a class="btn gold" href="#ppdb">Info pendaftaran</a><a class="btn line" href="#kontak">Lokasi sekolah</a></div>
     </div>
   </div>
@@ -177,27 +185,124 @@ footer a:hover{color:var(--gold)}
 <section id="tentang">
   <div class="wrap">
     <span class="kick"></span>
-    <h2>Visi dan misi</h2>
-    <div class="visi"><h3>Visi sekolah</h3><p>Unggul dalam prestasi, beriman, berbudi luhur, bertakwa kepada Tuhan Yang Maha Esa, serta sekolah yang berwawasan lingkungan dan berbudaya literasi.</p></div>
+    <h2>Visi dan Misi SD Negeri 133 Palembang</h2>
+    <div class="visi"><h3>Visi</h3><p>Terwujudnya peserta didik yang beriman dan bertakwa kepada Tuhan Yang Maha Esa, berwawasan kebangsaan, berperilaku hidup sehat, serta mampu berkomunikasi dengan santun dan percaya diri.</p></div>
+    <h3 style="margin-top:32px">Misi</h3>
     <ol class="misi">
-      <li>Mengembangkan sikap dan perilaku religius di lingkungan dalam dan luar sekolah.</li>
-      <li>Meningkatkan prestasi siswa melalui kegiatan belajar mengajar.</li>
-      <li>Meningkatkan profesionalisme tenaga pendidik dan mengupayakan sarana prasarana yang memadai.</li>
-      <li>Meningkatkan kegiatan ekstrakurikuler.</li>
+      <li>Menyelenggarakan pembelajaran dan pembiasaan yang menumbuhkan keimanan, ketakwaan, dan akhlak mulia peserta didik.</li>
+      <li>Menanamkan nilai-nilai Pancasila, cinta tanah air, dan semangat kebangsaan dalam kehidupan sekolah.</li>
+      <li>Membudayakan perilaku hidup bersih dan sehat melalui kegiatan pembelajaran dan pembiasaan sehari-hari.</li>
+      <li>Mengembangkan kemampuan peserta didik dalam berkomunikasi secara santun, efektif, dan percaya diri melalui berbagai kegiatan pembelajaran dan pengembangan diri.</li>
+      <li>Menciptakan lingkungan sekolah yang aman, nyaman, bersih, sehat, dan ramah anak untuk mendukung tumbuh kembang peserta didik.</li>
+      <li>Membangun kemitraan yang harmonis antara sekolah, keluarga, dan masyarakat dalam mendukung pencapaian tujuan pendidikan.</li>
     </ol>
   </div>
 </section>
 
-<section id="program" class="alt">
+<section id="tujuan" class="alt">
   <div class="wrap">
     <span class="kick"></span>
-    <h2>Arah kegiatan sekolah</h2>
-    <p class="lead">Empat fokus yang diambil dari misi sekolah.</p>
-    <div class="cards">
-      <div class="card"><div class="ic"><svg class="i"><use href="#moon"/></svg></div><h3>Religius</h3><p>Membangun sikap dan perilaku religius di sekolah dan di luar sekolah.</p></div>
-      <div class="card"><div class="ic"><svg class="i"><use href="#trophy"/></svg></div><h3>Prestasi</h3><p>Meningkatkan prestasi murid lewat kegiatan belajar mengajar.</p></div>
-      <div class="card"><div class="ic"><svg class="i"><use href="#users"/></svg></div><h3>Guru dan sarana</h3><p>Meningkatkan profesionalisme guru dan mengupayakan sarana yang memadai.</p></div>
-      <div class="card"><div class="ic"><svg class="i"><use href="#star"/></svg></div><h3>Ekstrakurikuler</h3><p>Memperbanyak kegiatan di luar jam pelajaran untuk minat dan bakat murid.</p></div>
+    <h2>Tujuan sekolah</h2>
+    <p class="lead">Tujuan pendidikan SD Negeri 133 Palembang dikelompokkan dalam lima bidang pengembangan.</p>
+    <div class="goal-grid">
+      <article class="goal-card">
+        <h3><span class="goal-number">01</span>Keimanan dan akhlak</h3>
+        <ol>
+          <li>Membentuk peserta didik yang mampu melaksanakan ibadah sesuai agama dan kepercayaannya.</li>
+          <li>Menumbuhkan sikap religius, jujur, disiplin, dan bertanggung jawab dalam kehidupan sehari-hari.</li>
+        </ol>
+      </article>
+      <article class="goal-card">
+        <h3><span class="goal-number">02</span>Wawasan kebangsaan</h3>
+        <ol start="3">
+          <li>Menanamkan sikap cinta tanah air, menghargai keberagaman, dan mengamalkan nilai-nilai Pancasila.</li>
+          <li>Membentuk peserta didik yang memiliki kepedulian terhadap lingkungan sekolah, masyarakat, bangsa, dan negara.</li>
+        </ol>
+      </article>
+      <article class="goal-card">
+        <h3><span class="goal-number">03</span>Kesehatan</h3>
+        <ol start="5">
+          <li>Membiasakan peserta didik menerapkan pola hidup bersih dan sehat.</li>
+          <li>Mewujudkan lingkungan sekolah yang bersih, sehat, aman, dan nyaman.</li>
+        </ol>
+      </article>
+      <article class="goal-card">
+        <h3><span class="goal-number">04</span>Komunikasi</h3>
+        <ol start="7">
+          <li>Mengembangkan kemampuan peserta didik untuk menyampaikan gagasan, pendapat, dan informasi secara santun dan percaya diri.</li>
+          <li>Meningkatkan kemampuan literasi peserta didik sebagai dasar keterampilan berkomunikasi.</li>
+        </ol>
+      </article>
+      <article class="goal-card">
+        <h3><span class="goal-number">05</span>Prestasi dan karakter</h3>
+        <ol start="9">
+          <li>Mengembangkan potensi akademik dan nonakademik peserta didik sesuai bakat dan minatnya.</li>
+          <li>Meningkatkan prestasi peserta didik di bidang akademik maupun nonakademik.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <span class="kick"></span>
+    <h2>Program sekolah</h2>
+    <p class="lead">Kegiatan pembiasaan dan pengembangan diri yang mendukung visi, misi, serta tujuan sekolah.</p>
+    <div class="program-grid">
+      <article class="program-card">
+        <div class="program-heading"><span class="program-number">01</span><h3>Beriman dan bertakwa kepada Tuhan Yang Maha Esa</h3></div>
+        <ol type="a">
+          <li>Tadarus setiap hari Selasa, Rabu, dan Kamis pada jam ke-0.</li>
+          <li>Salat Duha, pembacaan Surah Yasin, dan tausiah setiap hari Jumat.</li>
+          <li>Pemberian zakat fitrah pada bulan Ramadan.</li>
+          <li>Perayaan dan perlombaan pada hari besar keagamaan.</li>
+        </ol>
+      </article>
+      <article class="program-card">
+        <div class="program-heading"><span class="program-number">02</span><h3>Berwawasan kebangsaan</h3></div>
+        <ol type="a">
+          <li>Upacara bendera setiap hari Senin.</li>
+          <li>Menyanyikan lagu Indonesia Raya setiap pukul 10.00 untuk menumbuhkan nasionalisme dan cinta tanah air.</li>
+          <li>Upacara kebangsaan pada hari besar nasional:
+            <ul class="events">
+              <li>Hari Kartini (21 April)</li>
+              <li>Hari Pendidikan Nasional (2 Mei)</li>
+              <li>Hari Kebangkitan Nasional (20 Mei)</li>
+              <li>Hari Lahir Pancasila (1 Juni)</li>
+              <li>Hari Ulang Tahun Kemerdekaan RI (17 Agustus)</li>
+              <li>Hari Kesaktian Pancasila (1 Oktober)</li>
+              <li>Hari Sumpah Pemuda (28 Oktober)</li>
+              <li>Hari Pahlawan (10 November)</li>
+              <li>Hari Guru Nasional (25 November)</li>
+            </ul>
+          </li>
+          <li>Perlombaan pada Hari Kartini dan Hari Ulang Tahun Kemerdekaan RI.</li>
+          <li>Mengenakan baju adat atau batik pada hari besar nasional.</li>
+        </ol>
+      </article>
+      <article class="program-card">
+        <div class="program-heading"><span class="program-number">03</span><h3>Berperilaku hidup sehat</h3></div>
+        <ol type="a">
+          <li>Senam sehat setiap hari Sabtu.</li>
+          <li>Program MBG.</li>
+          <li>Gotong royong Sabtu Bersih.</li>
+          <li>Makan sehat bersama pada minggu pertama setiap bulan, diikuti guru dan peserta didik.
+            <div class="program-note"><b>Catatan:</b> Kelas pagi makan setelah senam pagi di lapangan. Kelas siang makan saat jam istirahat di kelas masing-masing.</div>
+          </li>
+          <li>Mengisi jurnal 7 KAIH.</li>
+        </ol>
+      </article>
+      <article class="program-card">
+        <div class="program-heading"><span class="program-number">04</span><h3>Berkomunikasi dengan santun dan percaya diri</h3></div>
+        <ol type="a">
+          <li>Program 5S.</li>
+          <li>Tausiah yang disampaikan siswa secara bergantian setiap hari Jumat.</li>
+          <li>Kegiatan literasi di perpustakaan sesuai jadwal, dilanjutkan dengan presentasi atau menceritakan kembali hasil bacaan di kelas masing-masing.</li>
+          <li>Pembinaan kepemimpinan dengan melatih siswa menjadi pembina upacara pada upacara bendera hari Senin di minggu terakhir setiap bulan.</li>
+          <li>Pada setiap upacara bendera, ada dua petugas tambahan: pembawa acara (MC) dalam bahasa Inggris dan petugas yang menyampaikan cawisan atau pidato dalam bahasa Palembang untuk melestarikan budaya daerah dan meningkatkan kemampuan berbahasa siswa.</li>
+        </ol>
+      </article>
     </div>
   </div>
 </section>
@@ -278,7 +383,7 @@ footer a:hover{color:var(--gold)}
       <span class="kick"></span>
       <h2>Kepala sekolah</h2>
       <p class="name">Hj. Ade Silva Utari, S.Pd., M.Pd.</p>
-      <p class="lead">Memimpin SD Negeri 133 Palembang dengan visi sekolah yang unggul dalam prestasi, beriman, berbudi luhur, berwawasan lingkungan, dan berbudaya literasi.</p>
+      <p class="lead">Memimpin SD Negeri 133 Palembang dalam mewujudkan peserta didik yang beriman dan bertakwa, berwawasan kebangsaan, berperilaku hidup sehat, serta mampu berkomunikasi dengan santun dan percaya diri.</p>
     </div>
   </div>
 </section>
@@ -310,8 +415,8 @@ footer a:hover{color:var(--gold)}
 
 <footer>
   <div class="wrap">
-    <div><b>SD Negeri 133 Palembang</b>Unggul dalam prestasi, beriman, dan berbudi luhur.<br>Jl. Tanjung Api-api, Kebun Bunga, Sukarami, Palembang 30152</div>
-    <div><b>Halaman</b><a href="#tentang">Visi misi</a><a href="#program">Program</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar sekolah</a></div>
+    <div><b>SD Negeri 133 Palembang</b>Beriman dan bertakwa, berwawasan kebangsaan, hidup sehat, serta santun dan percaya diri.<br>Jl. Tanjung Api-api, Kebun Bunga, Sukarami, Palembang 30152</div>
+    <div><b>Halaman</b><a href="#tentang">Visi dan misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar sekolah</a></div>
     <div><b>Informasi</b><a href="#sambutan">Kepala sekolah</a><a href="#ppdb">Pendaftaran</a><a href="#kontak">Lokasi</a></div>
     <div class="copy">© 2026 SD Negeri 133 Palembang. Semua hak dilindungi.</div>
   </div>
