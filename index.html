@@ -50,7 +50,7 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .btn.line:hover{background:rgba(255,255,255,.12)}
 .btn.blue{background:var(--blue);color:#fff}
 .btn.blue:hover{background:var(--navy)}
-.hero{background:linear-gradient(90deg,rgba(7,22,55,.94) 0%,rgba(7,22,55,.84) 48%,rgba(7,22,55,.48) 100%),url("assets/gedung-sekolah.jpg") center 52%/cover no-repeat;color:#fff;padding:96px 0 132px}
+.hero{background:linear-gradient(90deg,rgba(7,22,55,.94) 0%,rgba(7,22,55,.84) 48%,rgba(7,22,55,.48) 100%),url("assets/sklh%201.jpeg") center 52%/cover no-repeat;color:#fff;padding:96px 0 132px}
 .hero .wrap{display:block}
 .hero .wrap>div:first-child{max-width:760px}
 .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 16px;border-radius:999px;font-weight:600;font-size:.88rem;margin-bottom:22px}
@@ -79,6 +79,9 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .program-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
 .program-heading h3{margin:6px 0 0}
 .program-card ul{margin:10px 0 0;padding-left:1.2rem}
+.program-photo{margin:18px 0 0}
+.program-photo img{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:14px}
+.program-photo figcaption{margin-top:8px;color:var(--muted);font-size:.88rem}
 .program-card ul.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
 .program-card ul.events li{margin:0}
 .program-note{margin-top:14px;padding:13px 15px;border-radius:14px;background:var(--alt);color:var(--muted);font-size:.92rem}
@@ -116,7 +119,8 @@ footer b{color:#fff;display:block;margin-bottom:8px}
 footer a{display:block;text-decoration:none;padding:2px 0}
 footer a:hover{color:var(--gold)}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:.85rem}
-.news{max-width:920px;margin:32px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:0 18px 44px rgba(11,31,77,.07)}
+.news{max-width:920px;margin:32px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:0 18px 44px rgba(11,31,77,.07);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.news-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
 .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(29,78,216,.1);color:var(--accent);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
 .news h3{font-size:1.5rem;font-weight:800;margin-bottom:.6em}
 .wins{display:grid;gap:12px;margin:20px 0}
@@ -147,9 +151,9 @@ footer a:hover{color:var(--gold)}
 }
 @media (max-width:900px){
   .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .data,.head,.loc,footer .wrap,.misi{grid-template-columns:1fr}
+  .data,.head,.loc,footer .wrap,.misi,.news{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
-  .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/gedung-sekolah.jpg") center/cover no-repeat}
+  .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/sklh%201.jpeg") center/cover no-repeat}
   .avatar{max-width:220px}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
@@ -319,6 +323,18 @@ footer a:hover{color:var(--gold)}
           <li>Pada setiap upacara bendera, dua peserta didik bertugas sebagai pembawa acara (MC) dalam bahasa Inggris dan penyampai cawisan (pidato dalam bahasa Palembang). Kegiatan ini bertujuan melestarikan budaya daerah dan meningkatkan kemampuan berbahasa peserta didik.</li>
         </ol>
       </article>
+      <article class="program-card">
+        <div class="program-heading"><span class="program-number">05</span><h3>Ekstrakurikuler</h3></div>
+        <ul>
+          <li>Hadroh</li>
+          <li>English Club</li>
+          <li>Tahfidz</li>
+        </ul>
+        <figure class="program-photo">
+          <img src="assets/english%20club.jpeg" width="1600" height="1200" alt="Murid mengikuti kegiatan English Club di dalam kelas" loading="lazy" decoding="async">
+          <figcaption>Kegiatan ekstrakurikuler English Club</figcaption>
+        </figure>
+      </article>
     </div>
   </div>
 </section>
@@ -359,6 +375,7 @@ footer a:hover{color:var(--gold)}
     <h2>Kabar sekolah</h2>
     <p class="lead">Prestasi dan kegiatan terbaru murid SD Negeri 133 Palembang.</p>
     <article class="news">
+      <img class="news-photo" src="assets/prestasi-murid.jpg" width="720" height="730" alt="Murid SD Negeri 133 Palembang berfoto bersama setelah meraih penghargaan di Fathona Performing Art Festival" loading="lazy" decoding="async">
       <div>
         <span class="pill"><svg class="i" style="width:16px;height:16px"><use href="#trophy"/></svg>Prestasi</span>
         <h3>Dua murid meraih juara ketiga di Fathona Performing Art Festival</h3>
@@ -378,15 +395,19 @@ footer a:hover{color:var(--gold)}
   <div class="wrap">
     <span class="kick"></span>
     <h2>Galeri kegiatan sekolah</h2>
-    <p class="lead">Momen kebersamaan dan prestasi murid SD Negeri 133 Palembang.</p>
+    <p class="lead">Dokumentasi kegiatan dan lingkungan SD Negeri 133 Palembang.</p>
     <div class="gallery-grid">
       <figure class="gallery-card">
         <img src="assets/upacara-sekolah.jpg" width="768" height="576" alt="Murid SD Negeri 133 Palembang berbaris mengikuti upacara bendera di halaman sekolah" loading="lazy" decoding="async">
         <figcaption>Upacara bendera di halaman sekolah</figcaption>
       </figure>
       <figure class="gallery-card">
-        <img src="assets/prestasi-murid.jpg" width="720" height="730" alt="Murid SD Negeri 133 Palembang menerima piala dan piagam di Fathona Performing Art Festival" loading="lazy" decoding="async">
-        <figcaption>Prestasi murid di Fathona Performing Art Festival</figcaption>
+        <img src="assets/gedung-sekolah.jpg" width="700" height="368" alt="Tampak depan gedung SD Negeri 133 Palembang dan papan visi misi sekolah" loading="lazy" decoding="async">
+        <figcaption>Gedung SD Negeri 133 Palembang</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img src="assets/sklh%202.jpeg" width="960" height="1280" alt="Murid SD Negeri 133 Palembang mengikuti upacara di halaman sekolah" loading="lazy" decoding="async">
+        <figcaption>Kegiatan upacara di halaman sekolah</figcaption>
       </figure>
     </div>
   </div>
@@ -461,6 +482,7 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="panel">
       <h3>Informasi kontak</h3>
+      <p class="src" style="margin:0 0 8px">Email: <a href="mailto:sdn133palembang@gmail.com">sdn133palembang@gmail.com</a></p>
       <p class="src" style="margin:0">Untuk informasi lebih lanjut, silakan datang langsung ke sekolah.</p>
     </div>
   </div>
