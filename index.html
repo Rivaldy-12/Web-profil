@@ -36,7 +36,7 @@ header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;line-height:1.15;color:var(--ink)}
 .brand small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
-.mark{width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center}
+.mark{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;object-fit:contain;padding:2px}
 nav{display:flex;align-items:center;gap:4px}
 nav a{text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted);padding:8px 10px;border-radius:10px}
 nav a:hover{color:var(--accent);background:var(--alt)}
@@ -69,7 +69,8 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .misi{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;counter-reset:m}
 .misi li{counter-increment:m;display:flex;align-items:flex-start;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
 .misi li::before{content:counter(m);flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
-.goal-grid,.program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.goal-grid,.program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.goal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .goal-card,.program-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 30px rgba(11,31,77,.05)}
 .goal-card h3{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .goal-card ol,.program-card ol{margin:0;padding-left:1.35rem}
@@ -101,7 +102,7 @@ td:first-child{color:var(--muted);font-weight:600;width:38%}
 .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),#5b8bff)}
 .src{font-size:.88rem;color:var(--muted)}
 .head{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}
-.avatar{aspect-ratio:1;border-radius:28px;background:linear-gradient(145deg,var(--blue),var(--navy));color:var(--gold);display:grid;place-items:center;font-size:4.5rem;font-weight:800;letter-spacing:-.04em}
+.avatar{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:28px}
 .name{font-size:1.5rem;font-weight:800;margin:0 0 4px}
 .cta-band{background:linear-gradient(120deg,var(--navy),#1c3d9c);color:#fff;border-radius:28px;padding:48px;display:flex;gap:32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .cta-band h2{color:#fff;margin-bottom:.3em}
@@ -114,6 +115,18 @@ footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 footer b{color:#fff;display:block;margin-bottom:8px}
 footer a{display:block;text-decoration:none;padding:2px 0}
 footer a:hover{color:var(--gold)}
+.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:.85rem}
+.news{max-width:920px;margin:32px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:0 18px 44px rgba(11,31,77,.07)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(29,78,216,.1);color:var(--accent);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.news h3{font-size:1.5rem;font-weight:800;margin-bottom:.6em}
+.wins{display:grid;gap:12px;margin:20px 0}
+.win{display:flex;gap:14px;align-items:center;background:var(--alt);border-radius:16px;padding:14px 16px}
+.win .ic{margin:0;width:46px;height:46px;border-radius:14px;background:var(--gold);color:#1a1400;flex:none}
+.win b{display:block}.win span{color:var(--muted);font-size:.93rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
+.gallery-card{margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(11,31,77,.08)}
+.gallery-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.gallery-card figcaption{padding:18px 20px;font-weight:700}
 .ppdb-intro{max-width:760px;margin-bottom:32px}
 .ppdb-timeline{position:relative;display:grid;gap:18px;max-width:860px;margin:0 auto;padding:0;list-style:none;counter-reset:ppdb}
 .ppdb-timeline::before{content:"";position:absolute;top:28px;bottom:28px;left:27px;width:2px;background:var(--line)}
@@ -127,32 +140,21 @@ footer a:hover{color:var(--gold)}
 .ppdb-note p{margin:0}
 .ppdb-cta{max-width:860px;margin:24px auto 0}
 .ppdb-cta .cta-band{padding:28px 32px}
-.copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:.85rem}
-.news{max-width:920px;margin:32px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:0 18px 44px rgba(11,31,77,.07)}
-.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(29,78,216,.1);color:var(--accent);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
-.news h3{font-size:1.5rem;font-weight:800;margin-bottom:.6em}
-.wins{display:grid;gap:12px;margin:20px 0}
-.win{display:flex;gap:14px;align-items:center;background:var(--alt);border-radius:16px;padding:14px 16px}
-.win .ic{margin:0;width:46px;height:46px;border-radius:14px;background:var(--gold);color:#1a1400;flex:none}
-.win b{display:block}.win span{color:var(--muted);font-size:.93rem}
-.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
-.gallery-card{margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(11,31,77,.08)}
-.gallery-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.gallery-card figcaption{padding:18px 20px;font-weight:700}
 @media (max-width:1280px){
   .burger{display:block}
   nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px 24px 22px;border-bottom:1px solid var(--line)}
   nav.open{display:flex}nav a.cta{margin:8px 0 0;text-align:center}
 }
 @media (max-width:900px){
+  .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .data,.head,.loc,footer .wrap,.misi{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
   .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/gedung-sekolah.jpg") center/cover no-repeat}
-  .avatar{max-width:220px;font-size:3.5rem}
+  .avatar{max-width:220px}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
 }
-@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid{grid-template-columns:1fr}.program-card ul.events{grid-template-columns:1fr}}
+@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid{grid-template-columns:1fr}.program-card ul.events{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}}
 @media (max-width:650px){.ppdb-timeline{gap:14px}.ppdb-timeline li{grid-template-columns:46px minmax(0,1fr);gap:12px}.ppdb-timeline::before{left:22px}.ppdb-step-number{width:46px;height:46px;border-width:4px;font-size:.82rem}.ppdb-step{padding:18px}.ppdb-note{padding:18px}.ppdb-cta .cta-band{padding:24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -172,9 +174,9 @@ footer a:hover{color:var(--gold)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#atas"><span class="mark"><svg class="i" style="width:26px;height:26px"><use href="#book"/></svg></span><span>SD Negeri 133 Palembang<small>Kecamatan Sukarami</small></span></a>
+    <a class="brand" href="#atas"><img class="mark" src="assets/Logo%20sd.jpeg" alt="Logo SD Negeri 133 Palembang"><span>SD Negeri 133 Palembang<small>Kecamatan Sukarami</small></span></a>
     <button class="burger" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
-    <nav id="nv" aria-label="Menu utama"><a href="#tentang">Visi &amp; misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar</a><a href="#galeri">Galeri</a><a href="#sambutan">Kepala sekolah</a><a href="#kontak">Lokasi</a><a class="cta" href="#ppdb">Info pendaftaran</a></nav>
+    <nav id="nv" aria-label="Menu utama"><a href="#tentang">Visi dan misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar</a><a href="#galeri">Galeri</a><a href="#sambutan">Kepala sekolah</a><a href="#kontak">Lokasi</a><a class="cta" href="#ppdb">Informasi pendaftaran</a></nav>
   </div>
 </header>
 
@@ -185,7 +187,7 @@ footer a:hover{color:var(--gold)}
       <span class="tag"><b>●</b> Terakreditasi B · Sekolah Negeri</span>
       <h1>Membangun generasi yang cerdas dan berakhlak.</h1>
       <p>SD Negeri 133 Palembang mendampingi peserta didik agar beriman dan bertakwa, berwawasan kebangsaan, berperilaku hidup sehat, serta mampu berkomunikasi dengan santun dan percaya diri.</p>
-      <div class="btns"><a class="btn gold" href="#ppdb">Info pendaftaran</a><a class="btn line" href="#kontak">Lokasi sekolah</a></div>
+      <div class="btns"><a class="btn gold" href="#ppdb">Informasi pendaftaran</a><a class="btn line" href="#kontak">Lokasi sekolah</a></div>
     </div>
   </div>
 </div>
@@ -267,7 +269,7 @@ footer a:hover{color:var(--gold)}
       <article class="program-card">
         <div class="program-heading"><span class="program-number">01</span><h3>Beriman dan bertakwa kepada Tuhan Yang Maha Esa</h3></div>
         <ol type="a">
-          <li>Tadarus setiap hari Selasa, Rabu, dan Kamis pada jam ke-0.</li>
+          <li>Tadarus setiap Selasa, Rabu, dan Kamis sebelum jam pelajaran dimulai.</li>
           <li>Salat Duha, pembacaan Surah Yasin, dan tausiah setiap hari Jumat.</li>
           <li>Pemberian zakat fitrah pada bulan Ramadan.</li>
           <li>Perayaan dan perlombaan pada hari besar keagamaan.</li>
@@ -278,7 +280,7 @@ footer a:hover{color:var(--gold)}
         <ol type="a">
           <li>Upacara bendera setiap hari Senin.</li>
           <li>Menyanyikan lagu Indonesia Raya setiap pukul 10.00 untuk menumbuhkan nasionalisme dan cinta tanah air.</li>
-          <li>Upacara kebangsaan pada hari besar nasional:
+          <li>Peringatan hari besar nasional:
             <ul class="events">
               <li>Hari Kartini (21 April)</li>
               <li>Hari Pendidikan Nasional (2 Mei)</li>
@@ -299,12 +301,12 @@ footer a:hover{color:var(--gold)}
         <div class="program-heading"><span class="program-number">03</span><h3>Berperilaku hidup sehat</h3></div>
         <ol type="a">
           <li>Senam sehat setiap hari Sabtu.</li>
-          <li>Program MBG.</li>
-          <li>Gotong royong Sabtu Bersih.</li>
-          <li>Makan sehat bersama pada minggu pertama setiap bulan, diikuti guru dan peserta didik.
+          <li>Program Makan Bergizi Gratis (MBG).</li>
+          <li>Kegiatan gotong royong dalam program Sabtu Bersih.</li>
+          <li>Makan sehat bersama pada minggu pertama setiap bulan, diikuti oleh guru dan peserta didik.
             <div class="program-note"><b>Catatan:</b> Kelas pagi makan setelah senam pagi di lapangan. Kelas siang makan saat jam istirahat di kelas masing-masing.</div>
           </li>
-          <li>Mengisi jurnal 7 KAIH.</li>
+          <li>Mengisi jurnal 7 Kebiasaan Anak Indonesia Hebat (7 KAIH).</li>
         </ol>
       </article>
       <article class="program-card">
@@ -313,8 +315,8 @@ footer a:hover{color:var(--gold)}
           <li>Program 5S.</li>
           <li>Tausiah yang disampaikan siswa secara bergantian setiap hari Jumat.</li>
           <li>Kegiatan literasi di perpustakaan sesuai jadwal, dilanjutkan dengan presentasi atau menceritakan kembali hasil bacaan di kelas masing-masing.</li>
-          <li>Pembinaan kepemimpinan dengan melatih siswa menjadi pembina upacara pada upacara bendera hari Senin di minggu terakhir setiap bulan.</li>
-          <li>Pada setiap upacara bendera, ada dua petugas tambahan: pembawa acara (MC) dalam bahasa Inggris dan petugas yang menyampaikan cawisan atau pidato dalam bahasa Palembang untuk melestarikan budaya daerah dan meningkatkan kemampuan berbahasa siswa.</li>
+          <li>Melatih peserta didik menjadi pembina upacara pada upacara bendera hari Senin terakhir setiap bulan.</li>
+          <li>Pada setiap upacara bendera, dua peserta didik bertugas sebagai pembawa acara (MC) dalam bahasa Inggris dan penyampai cawisan (pidato dalam bahasa Palembang). Kegiatan ini bertujuan melestarikan budaya daerah dan meningkatkan kemampuan berbahasa peserta didik.</li>
         </ol>
       </article>
     </div>
@@ -347,7 +349,7 @@ footer a:hover{color:var(--gold)}
         <div class="bars"><div class="bar">Kelas 1<span><i style="width:91%"></i></span>114</div><div class="bar">Kelas 2<span><i style="width:86%"></i></span>107</div><div class="bar">Kelas 3<span><i style="width:90%"></i></span>113</div><div class="bar">Kelas 4<span><i style="width:90%"></i></span>113</div><div class="bar">Kelas 5<span><i style="width:79%"></i></span>99</div><div class="bar">Kelas 6<span><i style="width:90%"></i></span>112</div></div>
       </div>
     </div>
-    <p class="src" style="margin-top:20px">Sumber: Sekolah Kita dan Data Referensi Kemendikdasmen; akreditasi dari daftarsekolah.net. Angka berubah tiap tahun ajaran, jadi periksa kembali sebelum dipublikasikan.</p>
+    <p class="src" style="margin-top:20px">Sumber: Sekolah Kita dan Data Referensi Kemendikdasmen; data akreditasi dari daftarsekolah.net. Data peserta didik dapat berubah setiap tahun ajaran.</p>
   </div>
 </section>
 
@@ -359,14 +361,14 @@ footer a:hover{color:var(--gold)}
     <article class="news">
       <div>
         <span class="pill"><svg class="i" style="width:16px;height:16px"><use href="#trophy"/></svg>Prestasi</span>
-        <h3>Dua murid meraih juara 3 di Fathona Performing Art Festival</h3>
-        <p>Dua murid SD Negeri 133 Palembang membawa pulang juara 3 dalam ajang yang diselenggarakan SD IT Fathona Palembang.</p>
+        <h3>Dua murid meraih juara ketiga di Fathona Performing Art Festival</h3>
+        <p>Dua murid SD Negeri 133 Palembang meraih juara ketiga dalam ajang yang diselenggarakan oleh SD IT Fathona Palembang.</p>
         <div class="wins">
-          <div class="win"><span class="ic"><svg class="i"><use href="#trophy"/></svg></span><div><b>M. Bagas Septriansyah (Kelas 6D)</b><span>Juara 3 Tilawah tingkat SD kelas 5/6</span></div></div>
-          <div class="win"><span class="ic"><svg class="i"><use href="#trophy"/></svg></span><div><b>Anindya Paramantha (Kelas 1C)</b><span>Juara 3 Fashion Show tingkat SD kelas 1/2</span></div></div>
+          <div class="win"><span class="ic"><svg class="i"><use href="#trophy"/></svg></span><div><b>M. Bagas Septriansyah (kelas 6D)</b><span>Juara ketiga cabang Tilawah tingkat SD kelas 5–6</span></div></div>
+          <div class="win"><span class="ic"><svg class="i"><use href="#trophy"/></svg></span><div><b>Anindya Paramantha (kelas 1C)</b><span>Juara ketiga cabang Fashion Show tingkat SD kelas 1–2</span></div></div>
         </div>
-        <p>Sekolah berterima kasih kepada para guru dan orang tua yang mendampingi, dan berharap capaian ini menjadi dorongan untuk prestasi berikutnya.</p>
-        <p class="src" style="margin:0">Sumber: akun Instagram sdn133palembang_official</p>
+        <p>Sekolah menyampaikan terima kasih kepada para guru dan orang tua atas pendampingannya. Semoga prestasi ini memotivasi peserta didik untuk meraih capaian berikutnya.</p>
+        <p class="src" style="margin:0">Sumber: akun Instagram resmi @sdn133palembang_official.</p>
       </div>
     </article>
   </div>
@@ -392,11 +394,11 @@ footer a:hover{color:var(--gold)}
 
 <section id="sambutan">
   <div class="wrap head">
-    <div class="avatar" aria-hidden="true">AS</div>
+    <img class="avatar" src="assets/kepala-sekolah.jpeg" alt="Foto Hj. Ade Silvia Utari, kepala SD Negeri 133 Palembang" loading="lazy" decoding="async">
     <div>
       <span class="kick"></span>
       <h2>Kepala sekolah</h2>
-      <p class="name">Hj. Ade Silva Utari, S.Pd., M.Pd.</p>
+      <p class="name">Hj. Ade Silvia Utari, S.Pd, M.Pd.</p>
       <p class="lead">Memimpin SD Negeri 133 Palembang dalam mewujudkan peserta didik yang beriman dan bertakwa, berwawasan kebangsaan, berperilaku hidup sehat, serta mampu berkomunikasi dengan santun dan percaya diri.</p>
     </div>
   </div>
@@ -458,8 +460,8 @@ footer a:hover{color:var(--gold)}
       <a class="btn blue" href="https://www.google.com/maps/search/?api=1&amp;query=SD+Negeri+133+Palembang+Kebun+Bunga" target="_blank" rel="noopener">Buka di Google Maps</a>
     </div>
     <div class="panel">
-      <h3>Telepon dan surel</h3>
-      <p class="src" style="margin:0">Nomor telepon dan surel resmi sekolah belum ditemukan di data publik. Tambahkan di bagian ini jika sudah ada.</p>
+      <h3>Informasi kontak</h3>
+      <p class="src" style="margin:0">Untuk informasi lebih lanjut, silakan datang langsung ke sekolah.</p>
     </div>
   </div>
 </section>
