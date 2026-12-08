@@ -114,6 +114,19 @@ footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 footer b{color:#fff;display:block;margin-bottom:8px}
 footer a{display:block;text-decoration:none;padding:2px 0}
 footer a:hover{color:var(--gold)}
+.ppdb-intro{max-width:760px;margin-bottom:32px}
+.ppdb-timeline{position:relative;display:grid;gap:18px;max-width:860px;margin:0 auto;padding:0;list-style:none;counter-reset:ppdb}
+.ppdb-timeline::before{content:"";position:absolute;top:28px;bottom:28px;left:27px;width:2px;background:var(--line)}
+.ppdb-timeline li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start;counter-increment:ppdb}
+.ppdb-step-number{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border:5px solid var(--bg);border-radius:50%;background:var(--blue);color:#fff;font-size:.92rem;font-weight:800;box-shadow:0 0 0 1px var(--line)}
+.ppdb-step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;box-shadow:0 10px 28px rgba(11,31,77,.05)}
+.ppdb-step h3{margin:0 0 6px}
+.ppdb-step p{margin:0;color:var(--muted)}
+.ppdb-note{max-width:860px;margin:24px auto 0;padding:20px 24px;border:1px solid rgba(242,183,5,.55);border-radius:18px;background:rgba(242,183,5,.12)}
+.ppdb-note b{color:var(--ink)}
+.ppdb-note p{margin:0}
+.ppdb-cta{max-width:860px;margin:24px auto 0}
+.ppdb-cta .cta-band{padding:28px 32px}
 .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:.85rem}
 .news{max-width:920px;margin:32px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:0 18px 44px rgba(11,31,77,.07)}
 .pill{display:inline-flex;gap:8px;align-items:center;background:rgba(29,78,216,.1);color:var(--accent);font-weight:700;font-size:.85rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
@@ -140,6 +153,7 @@ footer a:hover{color:var(--gold)}
   .util .wrap span:last-child{display:none}
 }
 @media (max-width:650px){.goal-grid,.program-grid,.gallery-grid{grid-template-columns:1fr}.program-card ul.events{grid-template-columns:1fr}}
+@media (max-width:650px){.ppdb-timeline{gap:14px}.ppdb-timeline li{grid-template-columns:46px minmax(0,1fr);gap:12px}.ppdb-timeline::before{left:22px}.ppdb-step-number{width:46px;height:46px;border-width:4px;font-size:.82rem}.ppdb-step{padding:18px}.ppdb-note{padding:18px}.ppdb-cta .cta-band{padding:24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -390,9 +404,47 @@ footer a:hover{color:var(--gold)}
 
 <section id="ppdb">
   <div class="wrap">
-    <div class="cta-band">
-      <div><h2>Penerimaan murid baru</h2><p>Jadwal dan syarat pendaftaran mengikuti ketentuan resmi Dinas Pendidikan Kota Palembang setiap tahun. Untuk informasi terbaru, hubungi atau datang langsung ke sekolah.</p></div>
-      <a class="btn gold" href="#kontak">Lihat lokasi sekolah</a>
+    <span class="kick"></span>
+    <h2>Alur Penerimaan Peserta Didik Baru (PPDB)</h2>
+    <p class="lead ppdb-intro">Ikuti tahapan PPDB sesuai ketentuan yang berlaku. Pendaftaran awal dilakukan secara mandiri melalui tautan resmi yang disediakan oleh Dinas Pendidikan.</p>
+    <ol class="ppdb-timeline" aria-label="Tahapan pendaftaran PPDB">
+      <li>
+        <span class="ppdb-step-number" aria-hidden="true">01</span>
+        <article class="ppdb-step">
+          <h3>Pendaftaran online melalui Dinas Pendidikan</h3>
+          <p>Calon peserta didik mendaftar secara mandiri melalui tautan resmi PPDB yang disediakan oleh Dinas Pendidikan. Pendaftaran awal bukan dilakukan melalui website sekolah.</p>
+        </article>
+      </li>
+      <li>
+        <span class="ppdb-step-number" aria-hidden="true">02</span>
+        <article class="ppdb-step">
+          <h3>Mengikuti proses seleksi</h3>
+          <p>Setelah mendaftar melalui tautan Dinas Pendidikan, calon peserta didik mengikuti proses seleksi sesuai ketentuan PPDB yang berlaku.</p>
+        </article>
+      </li>
+      <li>
+        <span class="ppdb-step-number" aria-hidden="true">03</span>
+        <article class="ppdb-step">
+          <h3>Menunggu pengumuman kelulusan</h3>
+          <p>Tunggu hasil pengumuman resmi dari proses PPDB untuk mengetahui apakah calon peserta didik dinyatakan lulus atau diterima.</p>
+        </article>
+      </li>
+      <li>
+        <span class="ppdb-step-number" aria-hidden="true">04</span>
+        <article class="ppdb-step">
+          <h3>Menyerahkan berkas ke sekolah setelah diterima</h3>
+          <p>Setelah dinyatakan lulus atau diterima, orang tua/wali wajib menyerahkan berkas dan dokumen persyaratan pendaftaran secara langsung kepada pihak sekolah.</p>
+        </article>
+      </li>
+    </ol>
+    <aside class="ppdb-note">
+      <p><b>Perlu diingat:</b> Website sekolah ini tidak menyediakan pendaftaran online. Gunakan tautan resmi dari Dinas Pendidikan untuk pendaftaran awal. Berkas fisik hanya diserahkan langsung ke sekolah setelah calon peserta didik dinyatakan lulus atau diterima.</p>
+    </aside>
+    <div class="ppdb-cta">
+      <div class="cta-band">
+        <div><h2>Perlu informasi lebih lanjut?</h2><p>Jadwal dan persyaratan mengikuti ketentuan resmi Dinas Pendidikan. Silakan kunjungi sekolah untuk informasi lebih lanjut.</p></div>
+        <a class="btn gold" href="#kontak">Lihat lokasi sekolah</a>
+      </div>
     </div>
   </div>
 </section>
