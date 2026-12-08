@@ -150,12 +150,24 @@ footer a:hover{color:var(--gold)}
 .ppdb-cta .cta-band{padding:28px 32px}
 .learning-intro{max-width:760px}
 .learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.learning-grid[hidden],.learning-grade-heading[hidden]{display:none}
+.learning-grade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.learning-grade-card{--grade:#2563eb;--grade-soft:#eff6ff;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-height:150px;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(11,31,77,.06);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.learning-grade-card:hover,.learning-grade-card[aria-pressed="true"]{transform:translateY(-3px);border-color:var(--grade);box-shadow:0 18px 38px rgba(11,31,77,.1)}
+.learning-grade-card[aria-pressed="true"]{background:var(--grade-soft)}
+.learning-grade-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--grade-soft);font-size:1.6rem}
+.learning-grade-card strong{font-size:1.1rem}
+.learning-grade-card span:last-child{color:var(--muted);font-size:.9rem;line-height:1.4}
+.learning-grade-heading{margin-top:30px}
+.learning-grade-heading h3{margin:0 0 6px;font-size:1.35rem}
+.learning-grade-heading p{margin:0;color:var(--muted)}
 .learning-card{--subject:#2563eb;--subject-soft:#eff6ff;position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:228px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 12px 30px rgba(11,31,77,.06);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .learning-card:hover,.learning-card.is-active{transform:translateY(-3px);border-color:var(--subject);box-shadow:0 18px 38px rgba(11,31,77,.1)}
 .learning-card.is-active::after{position:absolute;top:14px;right:16px;content:"✓";display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--subject);color:#fff;font-size:.85rem;font-weight:800}
 .learning-icon{display:grid;place-items:center;width:58px;height:58px;margin-bottom:16px;border-radius:18px;background:var(--subject-soft);font-size:1.9rem}
 .learning-card h3{margin:0 0 8px}
 .learning-card p{flex:1;margin:0 0 18px;color:var(--muted);font-size:.94rem}
+.learning-level{display:inline-flex;margin:0 0 14px;padding:4px 10px;border-radius:999px;background:var(--subject-soft);color:var(--subject);font-size:.8rem;font-weight:800}
 .learning-card .btn{min-height:44px;padding:9px 16px;border:0;border-radius:12px;background:var(--subject);color:#fff;font-size:.9rem}
 .learning-card .btn:hover{filter:brightness(.92)}
 .learning-content{margin-top:30px;padding:clamp(22px,4vw,36px);border:1px solid var(--line);border-radius:26px;background:var(--surface);box-shadow:0 18px 44px rgba(11,31,77,.07)}
@@ -202,6 +214,7 @@ footer a:hover{color:var(--gold)}
 @media (max-width:900px){
   .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .learning-grade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .data,.head,.loc,footer .wrap,.misi,.news{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
   .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/sklh%201.jpeg") center/cover no-repeat}
@@ -209,9 +222,9 @@ footer a:hover{color:var(--gold)}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
 }
-@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid,.learning-grid{grid-template-columns:1fr}.program-card ul.events,.quiz-options{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}.learning-card{min-height:0}.learning-content-head{display:block}}
+@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid,.learning-grid{grid-template-columns:1fr}.learning-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.program-card ul.events,.quiz-options{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}.learning-card{min-height:0}.learning-content-head{display:block}}
 @media (max-width:650px){.ppdb-timeline{gap:14px}.ppdb-timeline li{grid-template-columns:46px minmax(0,1fr);gap:12px}.ppdb-timeline::before{left:22px}.ppdb-step-number{width:46px;height:46px;border-width:4px;font-size:.82rem}.ppdb-step{padding:18px}.ppdb-note{padding:18px}.ppdb-cta .cta-band{padding:24px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goal-card,.program-card,.gallery-card,.gallery-card img,.learning-card{transition:none}.goal-card:hover,.program-card:hover,.gallery-card:hover,.gallery-card:hover img,.learning-card:hover,.learning-card.is-active{transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goal-card,.program-card,.gallery-card,.gallery-card img,.learning-card,.learning-grade-card{transition:none}.goal-card:hover,.program-card:hover,.gallery-card:hover,.gallery-card:hover img,.learning-card:hover,.learning-card.is-active,.learning-grade-card:hover,.learning-grade-card[aria-pressed="true"]{transform:none}}
 </style>
 </head>
 <body>
@@ -399,8 +412,10 @@ footer a:hover{color:var(--gold)}
   <div class="wrap">
     <span class="kick"></span>
     <h2>Media Belajar</h2>
-    <p class="lead learning-intro">Pilih pelajaran, baca materi singkat, tonton video, lalu uji pemahamanmu. Ayo belajar sambil bermain bersama!</p>
-    <div id="learning-grid" class="learning-grid" aria-label="Pilih mata pelajaran"></div>
+    <p class="lead learning-intro">Pilih kelasmu terlebih dahulu, lalu pilih mata pelajaran untuk membaca materi, menonton video, dan mengerjakan kuis. Ayo belajar sambil bermain!</p>
+    <div id="learning-grade-grid" class="learning-grid learning-grade-grid" aria-label="Pilih kelas"></div>
+    <div id="learning-grade-heading" class="learning-grade-heading" hidden><h3 id="learning-grade-title"></h3><p>Materi contoh untuk tingkat kelas ini. Pilih mata pelajaran untuk mulai belajar.</p></div>
+    <div id="learning-grid" class="learning-grid" aria-label="Pilih mata pelajaran" hidden></div>
     <div id="learning-content" class="learning-content" aria-live="polite" hidden></div>
   </div>
 </section>
@@ -571,58 +586,200 @@ b.addEventListener("click",function(){var o=nv.classList.toggle("open");b.setAtt
 nv.addEventListener("click",function(e){if(e.target.tagName==="A"){nv.classList.remove("open");b.setAttribute("aria-expanded","false")}});
 
 var learningSubjects=[
-  {id:"bahasa-indonesia",name:"Bahasa Indonesia",icon:"📚",color:"#2563eb",soft:"#eff6ff",description:"Membaca, memahami kata, dan menyusun kalimat.",lessonTitle:"Kalimat sederhana",lesson:"Kalimat yang baik memiliki makna yang jelas. Kalimat sederhana biasanya memiliki subjek (siapa atau apa) dan predikat (melakukan apa). Contoh: “Rani membaca buku.” Rani adalah subjek, sedangkan membaca adalah predikat.",visual:"🧒📖",visualLabel:"Anak sedang membaca buku",takeaway:"Ingat: mulai kalimat dengan huruf kapital dan akhiri dengan tanda baca yang tepat.",videoId:"M7lc1UVf-VE",videoTitle:"Video contoh embed YouTube untuk Bahasa Indonesia",questions:[
+  {id:"bahasa-indonesia",name:"Bahasa Indonesia",icon:"📚",color:"#2563eb",soft:"#eff6ff",description:"Membaca, memahami kata, dan menyusun kalimat.",lessonTitle:"Kalimat sederhana",lesson:"Kalimat yang baik memiliki makna yang jelas. Kalimat sederhana biasanya memiliki subjek (siapa atau apa) dan predikat (melakukan apa). Contoh: “Rani membaca buku.” Rani adalah subjek, sedangkan membaca adalah predikat.",visual:"🧒📖",visualLabel:"Anak sedang membaca buku",takeaway:"Ingat: mulai kalimat dengan huruf kapital dan akhiri dengan tanda baca yang tepat.",videoId:"LN_yFImGQIE",videoTitle:"Mengenal Subjek, Predikat, Objek - Bahasa Indonesia Kelas 2 dan 4",questions:[
     {text:"Manakah yang termasuk kata benda?",options:["Berlari","Buku","Cantik","Menyanyi"],answer:1},
     {text:"Apa subjek pada kalimat “Dina menyiram bunga”?",options:["Dina","Menyiram","Bunga","Kalimat"],answer:0},
     {text:"Tanda baca yang tepat untuk mengakhiri kalimat tanya adalah ...",options:["Titik (.)","Koma (,)","Tanda tanya (?)","Tanda seru (!)"],answer:2}
   ]},
-  {id:"matematika",name:"Matematika",icon:"🔢",color:"#7c3aed",soft:"#f5f0ff",description:"Berlatih berhitung, pola, dan mengenal pecahan.",lessonTitle:"Mengenal pecahan",lesson:"Pecahan menunjukkan bagian dari satu benda utuh. Jika sebuah kue dibagi menjadi 4 bagian sama besar dan kamu mengambil 1 bagian, bagian itu ditulis 1/4 (satu per empat). Angka di atas menunjukkan bagian yang diambil, sedangkan angka di bawah menunjukkan jumlah seluruh bagian.",visual:"🍰➗",visualLabel:"Kue dibagi menjadi beberapa bagian",takeaway:"Penyebut adalah angka di bawah garis pecahan dan menunjukkan jumlah seluruh bagian yang sama besar.",videoId:"M7lc1UVf-VE",videoTitle:"Video contoh embed YouTube untuk Matematika",questions:[
+  {id:"matematika",name:"Matematika",icon:"🔢",color:"#7c3aed",soft:"#f5f0ff",description:"Berlatih berhitung, pola, dan mengenal pecahan.",lessonTitle:"Mengenal pecahan",lesson:"Pecahan menunjukkan bagian dari satu benda utuh. Jika sebuah kue dibagi menjadi 4 bagian sama besar dan kamu mengambil 1 bagian, bagian itu ditulis 1/4 (satu per empat). Angka di atas menunjukkan bagian yang diambil, sedangkan angka di bawah menunjukkan jumlah seluruh bagian.",visual:"🍰➗",visualLabel:"Kue dibagi menjadi beberapa bagian",takeaway:"Penyebut adalah angka di bawah garis pecahan dan menunjukkan jumlah seluruh bagian yang sama besar.",videoId:"cayLRlWanVk",videoTitle:"Pengertian Pecahan - Matematika Kelas 4 SD",questions:[
     {text:"Berapakah hasil 1/2 + 1/4?",options:["1/4","2/6","3/4","1"],answer:2},
     {text:"Berapakah hasil 5 × 6?",options:["11","25","30","35"],answer:2},
     {text:"Satu benda utuh dibagi menjadi 4 bagian sama besar. Satu bagiannya adalah ...",options:["1/2","1/3","1/4","4/1"],answer:2}
   ]},
-  {id:"ipas",name:"IPAS",icon:"🌱",color:"#15803d",soft:"#effbea",description:"Jelajahi alam, tubuh, lingkungan, dan masyarakat.",lessonTitle:"Siklus air",lesson:"Air di permukaan bumi terkena panas matahari dan berubah menjadi uap. Uap air naik ke udara, lalu mendingin dan berkumpul membentuk awan. Ketika titik-titik air di awan semakin berat, air turun kembali sebagai hujan.",visual:"☀️☁️🌧️",visualLabel:"Matahari, awan, dan hujan dalam siklus air",takeaway:"Urutan sederhana siklus air: menguap, membentuk awan, lalu turun sebagai hujan.",videoId:"M7lc1UVf-VE",videoTitle:"Video contoh embed YouTube untuk IPAS",questions:[
+  {id:"ipas",name:"IPAS",icon:"🌱",color:"#15803d",soft:"#effbea",description:"Jelajahi alam, tubuh, lingkungan, dan masyarakat.",lessonTitle:"Siklus air",lesson:"Air di permukaan bumi terkena panas matahari dan berubah menjadi uap. Uap air naik ke udara, lalu mendingin dan berkumpul membentuk awan. Ketika titik-titik air di awan semakin berat, air turun kembali sebagai hujan.",visual:"☀️☁️🌧️",visualLabel:"Matahari, awan, dan hujan dalam siklus air",takeaway:"Urutan sederhana siklus air: menguap, membentuk awan, lalu turun sebagai hujan.",videoId:"VOI-D2yO8FE",videoTitle:"Video Pembelajaran Siklus Air untuk SD Kelas 5",questions:[
     {text:"Apa yang membuat air di permukaan bumi menguap?",options:["Cahaya bulan","Panas matahari","Angin malam","Akar pohon"],answer:1},
     {text:"Uap air yang mendingin akan berkumpul membentuk ...",options:["Batu","Awan","Tanah","Pelangi"],answer:1},
     {text:"Air yang jatuh dari awan ke bumi disebut ...",options:["Penguapan","Embun","Hujan","Asap"],answer:2}
   ]},
-  {id:"pancasila",name:"Pendidikan Pancasila",icon:"🇮🇩",color:"#dc2626",soft:"#fff1f1",description:"Belajar nilai Pancasila, persatuan, dan gotong royong.",lessonTitle:"Bermusyawarah bersama",lesson:"Musyawarah adalah berdiskusi bersama untuk mengambil keputusan. Saat bermusyawarah, kita mendengarkan pendapat teman, berbicara dengan sopan, dan menerima keputusan bersama. Sikap ini mencerminkan nilai Pancasila, terutama sila keempat.",visual:"🧑‍🤝‍🧑💬",visualLabel:"Teman-teman berdiskusi dengan rukun",takeaway:"Dengarkan pendapat teman dan utamakan keputusan bersama.",videoId:"M7lc1UVf-VE",videoTitle:"Video contoh embed YouTube untuk Pendidikan Pancasila",questions:[
+  {id:"pancasila",name:"Pendidikan Pancasila",icon:"🇮🇩",color:"#dc2626",soft:"#fff1f1",description:"Belajar nilai Pancasila, persatuan, dan gotong royong.",lessonTitle:"Bermusyawarah bersama",lesson:"Musyawarah adalah berdiskusi bersama untuk mengambil keputusan. Saat bermusyawarah, kita mendengarkan pendapat teman, berbicara dengan sopan, dan menerima keputusan bersama. Sikap ini mencerminkan nilai Pancasila, terutama sila keempat.",visual:"🧑‍🤝‍🧑💬",visualLabel:"Teman-teman berdiskusi dengan rukun",takeaway:"Dengarkan pendapat teman dan utamakan keputusan bersama.",videoId:"bVoaU0yCC44",videoTitle:"Pengamalan Pancasila Sila Keempat - Belajar Musyawarah",questions:[
     {text:"Musyawarah untuk mencapai mufakat sesuai dengan Pancasila sila ke ...",options:["Satu","Dua","Tiga","Empat"],answer:3},
     {text:"Apa yang sebaiknya dilakukan saat teman menyampaikan pendapat?",options:["Mendengarkan dengan baik","Memotong pembicaraan","Menertawakan","Pergi meninggalkan diskusi"],answer:0},
     {text:"Bekerja bersama membersihkan kelas disebut ...",options:["Bersaing","Bergotong royong","Bertengkar","Bermain sendiri"],answer:1}
   ]},
-  {id:"bahasa-inggris",name:"Bahasa Inggris",icon:"🔤",color:"#db2777",soft:"#fff0f7",description:"Kenali kosakata dan ungkapan sederhana sehari-hari.",lessonTitle:"Sapaan dalam bahasa Inggris",lesson:"Kita dapat menyapa teman dengan “Hello!” atau “Good morning!” pada pagi hari. Untuk menanyakan kabar, ucapkan “How are you?” Jawaban sederhana yang sopan adalah “I am fine, thank you.”",visual:"👋😊",visualLabel:"Anak-anak saling menyapa",takeaway:"Hello = Halo. Good morning = Selamat pagi. How are you? = Apa kabar?",videoId:"M7lc1UVf-VE",videoTitle:"Video contoh embed YouTube untuk Bahasa Inggris",questions:[
+  {id:"bahasa-inggris",name:"Bahasa Inggris",icon:"🔤",color:"#db2777",soft:"#fff0f7",description:"Kenali kosakata dan ungkapan sederhana sehari-hari.",lessonTitle:"Sapaan dalam bahasa Inggris",lesson:"Kita dapat menyapa teman dengan “Hello!” atau “Good morning!” pada pagi hari. Untuk menanyakan kabar, ucapkan “How are you?” Jawaban sederhana yang sopan adalah “I am fine, thank you.”",visual:"👋😊",visualLabel:"Anak-anak saling menyapa",takeaway:"Hello = Halo. Good morning = Selamat pagi. How are you? = Apa kabar?",videoId:"FrwfbVEwqZg",videoTitle:"Bahasa Inggris Kelas 1 SD - Greeting",questions:[
     {text:"Apa arti “Good morning”?",options:["Selamat malam","Selamat pagi","Sampai jumpa","Terima kasih"],answer:1},
     {text:"Bagaimana menanyakan kabar dalam bahasa Inggris?",options:["How are you?","Who are you?","Where is it?","Good night!"],answer:0},
     {text:"Apa arti “Thank you”?",options:["Maaf","Tolong","Terima kasih","Sampai jumpa"],answer:2}
   ]},
-  {id:"seni-budaya",name:"Seni Budaya",icon:"🎨",color:"#ea580c",soft:"#fff4e8",description:"Berkreasi dengan warna, bunyi, gerak, dan karya.",lessonTitle:"Mengenal warna primer",lesson:"Warna primer adalah warna dasar yang tidak berasal dari campuran warna lain. Tiga warna primer yang biasa dipelajari adalah merah, kuning, dan biru. Jika dicampur, warna primer dapat menghasilkan warna baru, misalnya kuning dan biru menjadi hijau.",visual:"🖌️🟡🔵🔴",visualLabel:"Kuas dan warna-warna primer",takeaway:"Merah, kuning, dan biru adalah warna primer.",videoId:"M7lc1UVf-VE",videoTitle:"Video contoh embed YouTube untuk Seni Budaya",questions:[
+  {id:"seni-budaya",name:"Seni Budaya",icon:"🎨",color:"#ea580c",soft:"#fff4e8",description:"Berkreasi dengan warna, bunyi, gerak, dan karya.",lessonTitle:"Mengenal warna primer",lesson:"Warna primer adalah warna dasar yang tidak berasal dari campuran warna lain. Tiga warna primer yang biasa dipelajari adalah merah, kuning, dan biru. Jika dicampur, warna primer dapat menghasilkan warna baru, misalnya kuning dan biru menjadi hijau.",visual:"🖌️🟡🔵🔴",visualLabel:"Kuas dan warna-warna primer",takeaway:"Merah, kuning, dan biru adalah warna primer.",videoId:"PoCi7PHdJfw",videoTitle:"Eksplorasi Warna Primer dan Sekunder - Seni Rupa SD",questions:[
     {text:"Manakah yang termasuk warna primer?",options:["Hijau","Ungu","Merah","Jingga"],answer:2},
     {text:"Campuran warna kuning dan biru menghasilkan warna ...",options:["Hijau","Merah muda","Jingga","Ungu"],answer:0},
     {text:"Alat yang digunakan untuk mengoleskan cat pada kertas adalah ...",options:["Penggaris","Kuas","Gunting","Penghapus"],answer:1}
   ]}
 ];
 
+var learningGrades=[
+  {level:1,icon:"🌟",color:"#db2777",soft:"#fff0f7",description:"Belajar sapaan dasar dan mengenal warna."},
+  {level:2,icon:"📘",color:"#2563eb",soft:"#eff6ff",description:"Latihan kalimat sederhana dan sapaan."},
+  {level:3,icon:"🧩",color:"#7c3aed",soft:"#f5f0ff",description:"Belajar kalimat SPOK, pecahan, dan warna."},
+  {level:4,icon:"🚀",color:"#ea580c",soft:"#fff4e8",description:"Mengenal pola kalimat dan pecahan."},
+  {level:5,icon:"🔬",color:"#15803d",soft:"#effbea",description:"Jelajahi siklus air, pecahan, dan musyawarah."},
+  {level:6,icon:"🏅",color:"#0891b2",soft:"#ecfeff",description:"Belajar pecahan dan musyawarah."}
+];
+var learningSubjectGrades={
+  "bahasa-indonesia":[2,3,4],
+  "matematika":[3,4,5,6],
+"ipas":[5],
+"pancasila":[5,6],
+  "bahasa-inggris":[1,2,3],
+"seni-budaya":[1,3]
+};
+var learningVideosByGrade={
+"bahasa-indonesia":{
+  2:{videoId:"LN_yFImGQIE",videoTitle:"Mengenal Subjek, Predikat, Objek - Bahasa Indonesia Kelas 2",videoAuthor:"Aulia Kharisma"},
+  3:{videoId:"RaEPF44oyJQ",videoTitle:"Kalimat SPOK - Bahasa Indonesia Kelas 3",videoAuthor:"Cindy Amelia"},
+  4:{videoId:"LN_yFImGQIE",videoTitle:"Mengenal Subjek, Predikat, Objek - Bahasa Indonesia Kelas 4",videoAuthor:"Aulia Kharisma"}
+},
+"matematika":{
+  3:{videoId:"mpDIA2OQjUc",videoTitle:"Belajar Pecahan Sederhana Kelas 3 SD",videoAuthor:"Ria Dewi Saptini"},
+  4:{videoId:"cayLRlWanVk",videoTitle:"Pengertian Pecahan - Matematika Kelas 4 SD",videoAuthor:"Tri Dewi08"},
+  5:{videoId:"4VFsHwtJY30",videoTitle:"Penjumlahan dan Pengurangan Pecahan - Matematika Kelas 5",videoAuthor:"Nita Cahyo"},
+  6:{videoId:"pleXhmmfSyE",videoTitle:"Matematika Kelas 6 SD - Pecahan",videoAuthor:"YOHANES INSAN PEMBELAJAR"}
+},
+"ipas":{
+  5:{videoId:"VOI-D2yO8FE",videoTitle:"Video Pembelajaran Siklus Air untuk SD Kelas 5",videoAuthor:"Smartutor Indonesia"}
+},
+"pancasila":{
+  5:{videoId:"bsbUW5W2OLo",videoTitle:"Praktik Musyawarah - Pendidikan Pancasila Kelas 5",videoAuthor:"Learning vi"},
+  6:{videoId:"nyw9MbbmL6U",videoTitle:"Musyawarah untuk Mufakat - Pendidikan Pancasila Kelas 6",videoAuthor:"Ibu Guru Fitri"}
+},
+"bahasa-inggris":{
+  1:{videoId:"FrwfbVEwqZg",videoTitle:"Bahasa Inggris Kelas 1 SD - Greeting",videoAuthor:"Belajar Bersama"},
+  2:{videoId:"5VW0Z8sqRQU",videoTitle:"Video Pembelajaran Bahasa Inggris Kelas 2 SD - Greeting",videoAuthor:"AL HIDAYAH SAMIR CHANNEL"},
+  3:{videoId:"58zP0lmKKHI",videoTitle:"Greeting and Parting - Bahasa Inggris Kelas 3",videoAuthor:"Ika Yuniati"}
+},
+"seni-budaya":{
+  1:{videoId:"WqpmJI0BEPw",videoTitle:"Mengenal Warna Primer dan Sekunder - Seni Rupa Kelas 1 SD",videoAuthor:"trika andriani"},
+  3:{videoId:"-dpmHs_bYsk",videoTitle:"Eksplorasi Warna Primer dan Sekunder - Seni Rupa Kelas 3",videoAuthor:"Alifa Putri"}
+}
+};
+var learningMaterialsByGrade={
+"bahasa-indonesia":{
+  3:{
+    lessonTitle:"Mengenal kalimat SPOK",
+    lesson:"Kalimat SPOK tersusun dari subjek, predikat, objek, dan keterangan. Contoh: “Siti membaca buku di kelas.” Siti adalah subjek, membaca adalah predikat, buku adalah objek, dan di kelas adalah keterangan.",
+    takeaway:"Coba temukan siapa yang melakukan, kegiatannya, apa yang dikenai kegiatan, dan keterangannya.",
+    questions:[
+      {text:"Apa subjek pada kalimat “Beni menanam pohon di halaman”?",options:["Beni","Menanam","Pohon","Di halaman"],answer:0},
+      {text:"Apa objek pada kalimat “Ibu memasak sayur di dapur”?",options:["Ibu","Memasak","Sayur","Di dapur"],answer:2},
+      {text:"Apa keterangan tempat pada kalimat “Rani belajar di perpustakaan”?",options:["Rani","Belajar","Di perpustakaan","Buku"],answer:2}
+    ]
+  }
+},
+"matematika":{
+  3:{
+    lessonTitle:"Pecahan sederhana",
+    lesson:"Pecahan menunjukkan bagian dari satu benda utuh yang dibagi sama besar. Jika satu kue dibagi menjadi 4 bagian dan kamu mengambil 1 bagian, bagian itu disebut satu per empat atau 1/4.",
+    takeaway:"Pembilang menunjukkan bagian yang diambil; penyebut menunjukkan jumlah seluruh bagian yang sama besar.",
+    questions:[
+      {text:"Satu benda dibagi menjadi 2 bagian sama besar. Satu bagian ditulis ...",options:["1/2","1/3","2/1","2/2"],answer:0},
+      {text:"Kue dibagi menjadi 4 bagian sama besar. Satu bagiannya adalah ...",options:["1/2","1/3","1/4","4/1"],answer:2},
+      {text:"Pada pecahan 3/4, angka 4 menunjukkan ...",options:["Bagian yang diambil","Jumlah semua bagian sama besar","Jumlah benda","Hasil penjumlahan"],answer:1}
+    ]
+  },
+  5:{
+    lessonTitle:"Penjumlahan dan pengurangan pecahan",
+    lesson:"Jika penyebutnya sama, jumlahkan atau kurangkan pembilangnya dan pertahankan penyebut. Contoh: 2/5 + 1/5 = 3/5. Jika penyebut berbeda, samakan penyebut terlebih dahulu.",
+    takeaway:"Samakan penyebut terlebih dahulu jika penyebut pecahan berbeda.",
+    questions:[
+      {text:"Berapakah hasil 2/5 + 1/5?",options:["3/5","3/10","2/5","1/5"],answer:0},
+      {text:"Berapakah hasil 3/4 - 1/4?",options:["1/4","1/2","2/4","3/8"],answer:1},
+      {text:"Berapakah hasil 1/2 + 1/4?",options:["2/6","3/4","1/4","1"],answer:1}
+    ]
+  },
+  6:{
+    lessonTitle:"Perkalian pecahan",
+    lesson:"Untuk mengalikan dua pecahan, kalikan pembilang dengan pembilang dan penyebut dengan penyebut. Contoh: 3/4 × 2/3 = 6/12, lalu sederhanakan menjadi 1/2.",
+    takeaway:"Kalikan pembilang dan penyebut, lalu sederhanakan hasilnya jika memungkinkan.",
+    questions:[
+      {text:"Berapakah hasil 3/4 × 2/3?",options:["1/2","5/7","6/7","2/3"],answer:0},
+      {text:"Berapakah hasil 2/5 × 3?",options:["5/15","6/5","2/15","3/5"],answer:1},
+      {text:"Berapakah hasil 1/2 × 1/4?",options:["1/6","1/8","2/6","3/4"],answer:1}
+    ]
+  }
+},
+"bahasa-inggris":{
+  1:{
+    lessonTitle:"Sapaan sederhana",
+    lesson:"Gunakan “Hello” atau “Hi” untuk menyapa. Pada pagi hari, kita dapat mengucapkan “Good morning”. Saat berpisah, katakan “Goodbye”.",
+    takeaway:"Hello berarti halo, Good morning berarti selamat pagi, dan Goodbye berarti sampai jumpa.",
+    questions:[
+      {text:"Apa arti “Hello”?",options:["Halo","Selamat malam","Maaf","Tolong"],answer:0},
+      {text:"Apa sapaan yang cocok di pagi hari?",options:["Goodbye","Good morning","Good night","Thank you"],answer:1},
+      {text:"Apa arti “Goodbye”?",options:["Selamat pagi","Apa kabar","Sampai jumpa","Terima kasih"],answer:2}
+    ]
+  },
+  2:{
+    lessonTitle:"Menyapa dan menanyakan kabar",
+    lesson:"Setelah menyapa dengan “Hello”, kita dapat bertanya “How are you?” Jawaban sederhana yang sopan adalah “I am fine, thank you.”",
+    takeaway:"How are you? berarti apa kabar. I am fine, thank you berarti saya baik, terima kasih.",
+    questions:[
+      {text:"Apa arti “How are you?”",options:["Siapa namamu?","Apa kabar?","Selamat malam","Sampai jumpa"],answer:1},
+      {text:"Jawaban yang tepat untuk “How are you?” adalah ...",options:["I am fine, thank you","Good night","My name is","Goodbye"],answer:0},
+      {text:"Apa arti “Thank you”?",options:["Tolong","Maaf","Terima kasih","Sampai jumpa"],answer:2}
+    ]
+  },
+  3:{
+    lessonTitle:"Greeting and parting",
+    lesson:"Kita menyapa saat bertemu dan berpamitan saat berpisah. Contoh: “Good morning, Dina!” lalu saat pulang, “Goodbye, Dina. See you tomorrow!”",
+    takeaway:"Greeting adalah sapaan; parting adalah ungkapan saat berpisah.",
+    questions:[
+      {text:"Ungkapan untuk berpamitan adalah ...",options:["Goodbye","Good morning","How are you?","Hello"],answer:0},
+      {text:"Apa arti “See you tomorrow”?",options:["Apa kabar?","Sampai jumpa besok","Selamat pagi","Nama saya"],answer:1},
+      {text:"Kapan kita mengucapkan “Good morning”?",options:["Saat pagi hari","Saat berpisah malam hari","Saat berterima kasih","Saat meminta maaf"],answer:0}
+    ]
+  }
+  }
+};
+var learningGradeGrid=document.getElementById("learning-grade-grid");
 var learningGrid=document.getElementById("learning-grid");
 var learningContent=document.getElementById("learning-content");
+var learningGradeHeading=document.getElementById("learning-grade-heading");
+var learningGradeTitle=document.getElementById("learning-grade-title");
+var activeGrade=null;
 var activeSubject=null;
 
-function renderSubjectCards(){
-  learningGrid.innerHTML=learningSubjects.map(function(subject){
-    return '<article class="learning-card" data-subject="'+subject.id+'" style="--subject:'+subject.color+';--subject-soft:'+subject.soft+'">'+
-      '<span class="learning-icon" aria-hidden="true">'+subject.icon+'</span>'+
-      '<h3>'+subject.name+'</h3><p>'+subject.description+'</p>'+
-      '<button class="btn" type="button" data-open-subject="'+subject.id+'">Mulai belajar <span aria-hidden="true">→</span></button></article>';
+function renderGradeCards(){
+  learningGradeGrid.innerHTML=learningGrades.map(function(grade){
+    return '<button class="learning-grade-card" type="button" data-grade="'+grade.level+'" aria-pressed="false" style="--grade:'+grade.color+';--grade-soft:'+grade.soft+'">'+
+      '<span class="learning-grade-icon" aria-hidden="true">'+grade.icon+'</span>'+
+      '<strong>Kelas '+grade.level+' SD</strong><span>'+grade.description+'</span></button>';
   }).join("");
 }
 
+function renderSubjectCards(){
+  var availableSubjects=learningSubjects.filter(function(subject){
+    return learningSubjectGrades[subject.id].includes(activeGrade);
+  });
+  learningGrid.innerHTML=availableSubjects.map(function(subject){
+    return '<article class="learning-card" data-subject="'+subject.id+'" style="--subject:'+subject.color+';--subject-soft:'+subject.soft+'">'+
+      '<span class="learning-icon" aria-hidden="true">'+subject.icon+'</span>'+
+      '<h3>'+subject.name+'</h3><p>'+subject.description+'</p><span class="learning-level">Materi pilihan Kelas '+activeGrade+'</span>'+
+      '<button class="btn" type="button" data-open-subject="'+subject.id+'">Mulai belajar <span aria-hidden="true">→</span></button></article>';
+  }).join("");
+  learningGrid.hidden=false;
+}
+
 function renderLearningContent(subject){
+  var video=learningVideosByGrade[subject.id][activeGrade];
+  var material=(learningMaterialsByGrade[subject.id]||{})[activeGrade]||{};
+  subject=Object.assign({},subject,material,video);
   activeSubject=subject;
   learningContent.hidden=false;
   learningContent.style.setProperty("--subject",subject.color);
   learningContent.style.setProperty("--subject-soft",subject.soft);
   learningContent.innerHTML=
-    '<div class="learning-content-head"><div><h3 id="learning-title">'+subject.icon+' '+subject.name+'</h3><p>Pilih tab untuk membaca materi, menonton video, atau mengerjakan kuis.</p></div></div>'+
+    '<div class="learning-content-head"><div><h3 id="learning-title">'+subject.icon+' '+subject.name+' · Kelas '+activeGrade+'</h3><p>Pilih tab untuk membaca materi, menonton video, atau mengerjakan kuis.</p></div></div>'+
     '<div class="learning-tabs" role="tablist" aria-label="Konten '+subject.name+'">'+
       '<button class="learning-tab" id="tab-materi" type="button" role="tab" aria-selected="true" aria-controls="panel-materi" data-learning-tab="materi">📖 Materi</button>'+
       '<button class="learning-tab" id="tab-video" type="button" role="tab" aria-selected="false" aria-controls="panel-video" data-learning-tab="video" tabindex="-1">▶ Video</button>'+
@@ -633,8 +790,8 @@ function renderLearningContent(subject){
       '<div class="lesson-visual" role="img" aria-label="'+subject.visualLabel+'"><span aria-hidden="true">'+subject.visual+'</span><span>'+subject.visualLabel+'</span></div></div>'+
     '</section>'+
     '<section class="learning-panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>'+
-      '<h4>'+subject.videoTitle+'</h4><div class="video-frame" data-video-frame><div class="video-placeholder"><button class="video-play" type="button" aria-label="Putar video pembelajaran">▶</button><p>Tekan tombol putar untuk memuat video contoh dari YouTube.</p></div></div>'+
-      '<p class="video-note">Video ini menggunakan data contoh. Guru dapat mengganti ID YouTube pada daftar materi di kode halaman.</p>'+
+      '<h4>'+subject.videoTitle+'</h4><div class="video-frame" data-video-frame><div class="video-placeholder"><button class="video-play" type="button" aria-label="Putar video pembelajaran">▶</button><p>Tekan tombol putar untuk menonton video pembelajaran.</p></div></div>'+
+      '<p class="video-note">Sumber kanal Indonesia: '+subject.videoAuthor+'. Video dipilih sesuai mata pelajaran dan kelas. Guru atau orang tua dapat mendampingi siswa.</p>'+
     '</section>'+
     '<section class="learning-panel" id="panel-kuis" role="tabpanel" aria-labelledby="tab-kuis" hidden>'+
       '<h4>Yuk, jawab pertanyaannya!</h4><p>Pilih satu jawaban untuk setiap soal. Nilaimu akan dihitung setelah semua soal dijawab.</p>'+
@@ -650,6 +807,22 @@ function renderLearningContent(subject){
       '</form><div class="quiz-result" data-quiz-result aria-live="polite" hidden></div>'+
     '</section>';
 }
+
+learningGradeGrid.addEventListener("click",function(event){
+  var button=event.target.closest("[data-grade]");
+  if(!button)return;
+  activeGrade=Number(button.dataset.grade);
+  if(!learningGrades.some(function(grade){return grade.level===activeGrade}))return;
+  activeSubject=null;
+  learningContent.hidden=true;
+  learningGradeHeading.hidden=false;
+  learningGradeTitle.textContent="Mata pelajaran Kelas "+activeGrade;
+  learningGradeGrid.querySelectorAll("[data-grade]").forEach(function(card){
+    card.setAttribute("aria-pressed",String(Number(card.dataset.grade)===activeGrade));
+  });
+  renderSubjectCards();
+  learningGradeHeading.scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 learningGrid.addEventListener("click",function(event){
   var button=event.target.closest("[data-open-subject]");
@@ -735,7 +908,7 @@ learningContent.addEventListener("submit",function(event){
   form.querySelector("[data-restart-quiz]").hidden=false;
 });
 
-renderSubjectCards();
+renderGradeCards();
 </script>
 </body>
 </html>
