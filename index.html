@@ -83,7 +83,7 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .extracurricular-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0!important;padding:0!important;list-style:none}
 .extracurricular-list li{margin:0!important;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--alt);color:var(--accent);font-size:.9rem;font-weight:700}
 .program-photo{margin:18px 0 0;background:var(--alt);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.program-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain}
+.program-photo img{display:block;width:100%;height:clamp(220px,32vw,360px);object-fit:contain}
 .program-photo figcaption{margin-top:8px;color:var(--muted);font-size:.88rem}
 .program-card ul.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
 .program-card ul.events li{margin:0}
@@ -133,7 +133,7 @@ footer a:hover{color:var(--gold)}
 .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px}
 .gallery-card{margin:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(11,31,77,.08);transition:transform .2s ease,box-shadow .2s ease}
 .gallery-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(11,31,77,.14)}
-.gallery-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--alt)}
+.gallery-card img{display:block;width:100%;height:clamp(220px,32vw,360px);object-fit:contain;background:var(--alt)}
 .gallery-card figcaption{padding:18px 20px;font-weight:700;color:var(--ink)}
 .ppdb-intro{max-width:760px;margin-bottom:32px}
 .ppdb-timeline{position:relative;display:grid;gap:18px;max-width:860px;margin:0 auto;padding:0;list-style:none;counter-reset:ppdb}
