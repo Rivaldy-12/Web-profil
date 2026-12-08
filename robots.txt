@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://profil-sdn-133-palembang.vercel.app/sitemap.xml

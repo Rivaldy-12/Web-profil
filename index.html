@@ -4,9 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SD Negeri 133 Palembang – Profil Sekolah</title>
-<meta name="description" content="Profil SD Negeri 133 Palembang: visi misi, program sekolah, data, prestasi, dan galeri kegiatan.">
+<meta name="description" content="Profil SD Negeri 133 Palembang di Sukarami: visi misi, program, prestasi, media belajar, data sekolah, kontak, dan informasi PPDB.">
+<meta name="author" content="SD Negeri 133 Palembang">
 <meta name="theme-color" content="#0b1f4d">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://profil-sdn-133-palembang.vercel.app/">
+<link rel="icon" href="assets/Logo%20sd.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="SD Negeri 133 Palembang">
+<meta property="og:title" content="SD Negeri 133 Palembang – Profil Sekolah">
+<meta property="og:description" content="Profil sekolah, program, prestasi, media belajar, data, lokasi, dan informasi PPDB SD Negeri 133 Palembang.">
+<meta property="og:url" content="https://profil-sdn-133-palembang.vercel.app/">
+<meta property="og:image" content="https://profil-sdn-133-palembang.vercel.app/assets/gedung-sekolah.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="700">
+<meta property="og:image:height" content="368">
+<meta property="og:image:alt" content="Gedung SD Negeri 133 Palembang">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SD Negeri 133 Palembang – Profil Sekolah">
+<meta name="twitter:description" content="Profil sekolah, program, prestasi, media belajar, data, lokasi, dan informasi PPDB SD Negeri 133 Palembang.">
+<meta name="twitter:image" content="https://profil-sdn-133-palembang.vercel.app/assets/gedung-sekolah.jpg">
+<meta name="twitter:image:alt" content="Gedung SD Negeri 133 Palembang">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ElementarySchool",
+  "name": "SD Negeri 133 Palembang",
+  "url": "https://profil-sdn-133-palembang.vercel.app/",
+  "logo": "https://profil-sdn-133-palembang.vercel.app/assets/Logo%20sd.jpeg",
+  "image": "https://profil-sdn-133-palembang.vercel.app/assets/gedung-sekolah.jpg",
+  "email": "sdn133palembang@gmail.com",
+  "sameAs": [
+    "https://www.instagram.com/sdn133palembang_official/"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Tanjung Api-api, Perum P dan K, Kebun Bunga, Sukarami",
+    "addressLocality": "Palembang",
+    "addressRegion": "Sumatera Selatan",
+    "postalCode": "30152",
+    "addressCountry": "ID"
+  }
+}
+</script>
 <style>
 :root{--bg:#ffffff;--alt:#f2f5fb;--surface:#ffffff;--ink:#0e1a3a;--muted:#55627f;--navy:#0b1f4d;--blue:#1d4ed8;--gold:#f2b705;--line:#dde4f2;--accent:#1d4ed8;--on:#fff;
 --f:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
@@ -22,6 +67,8 @@ h3{font-size:1.1rem;font-weight:700}
 p{margin:0 0 1em}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip-link{position:fixed;top:12px;left:12px;z-index:100;transform:translateY(-160%);padding:10px 16px;border-radius:10px;background:var(--gold);color:#1a1400;font-weight:800;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 section{padding:clamp(64px,7vw,88px) 0}
 .alt{background:var(--alt)}
@@ -149,6 +196,7 @@ footer a:hover{color:var(--gold)}
 .ppdb-cta{max-width:860px;margin:24px auto 0}
 .ppdb-cta .cta-band{padding:28px 32px}
 .learning-intro{max-width:760px}
+.learning-curriculum-note{max-width:900px;margin:12px 0 0;padding:14px 18px;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(242,183,5,.1);color:var(--muted);font-size:.92rem;line-height:1.55}
 .learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 .learning-grid[hidden],.learning-grade-heading[hidden]{display:none}
 .learning-grade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -158,6 +206,7 @@ footer a:hover{color:var(--gold)}
 .learning-grade-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:var(--grade-soft);font-size:1.6rem}
 .learning-grade-card strong{font-size:1.1rem}
 .learning-grade-card span:last-child{color:var(--muted);font-size:.9rem;line-height:1.4}
+.learning-phase{padding:4px 9px;border-radius:999px;background:var(--grade-soft);color:var(--grade);font-size:.76rem;font-weight:800}
 .learning-grade-heading{margin-top:30px}
 .learning-grade-heading h3{margin:0 0 6px;font-size:1.35rem}
 .learning-grade-heading p{margin:0;color:var(--muted)}
@@ -228,6 +277,7 @@ footer a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#atas">Lewati ke konten utama</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="book" viewBox="0 0 24 24"><path d="M4 5.5C7 4 10 4.3 12 6c2-1.7 5-2 8-.5V19c-3-1.5-6-1.2-8 .5-2-1.7-5-2-8-.5z"/><path d="M12 6v13.5"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
@@ -243,7 +293,7 @@ footer a:hover{color:var(--gold)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#atas"><img class="mark" src="assets/Logo%20sd.jpeg" alt="Logo SD Negeri 133 Palembang"><span>SD Negeri 133 Palembang<small>Kecamatan Sukarami</small></span></a>
+    <a class="brand" href="#atas"><img class="mark" src="assets/Logo%20sd.jpeg" width="46" height="46" alt="Logo SD Negeri 133 Palembang"><span>SD Negeri 133 Palembang<small>Kecamatan Sukarami</small></span></a>
     <button class="burger" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
     <nav id="nv" aria-label="Menu utama"><a href="#tentang">Visi dan misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#media-belajar">Media Belajar</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar</a><a href="#galeri">Galeri</a><a href="#sambutan">Kepala sekolah</a><a href="#kontak">Lokasi</a><a class="cta" href="#ppdb">Informasi pendaftaran</a></nav>
   </div>
@@ -413,8 +463,9 @@ footer a:hover{color:var(--gold)}
     <span class="kick"></span>
     <h2>Media Belajar</h2>
     <p class="lead learning-intro">Pilih kelasmu terlebih dahulu, lalu pilih mata pelajaran untuk membaca materi, menonton video, dan mengerjakan kuis. Ayo belajar sambil bermain!</p>
+    <p class="learning-curriculum-note">Materi disusun sebagai contoh mengacu pada Capaian Pembelajaran Kurikulum Merdeka: Fase A (kelas 1–2), Fase B (kelas 3–4), dan Fase C (kelas 5–6). Urutan serta kedalaman materi dapat disesuaikan dengan Alur Tujuan Pembelajaran (ATP) sekolah. Bahasa Inggris ditampilkan sebagai materi pengayaan sesuai kebijakan sekolah.</p>
     <div id="learning-grade-grid" class="learning-grid learning-grade-grid" aria-label="Pilih kelas"></div>
-    <div id="learning-grade-heading" class="learning-grade-heading" hidden><h3 id="learning-grade-title"></h3><p>Materi contoh untuk tingkat kelas ini. Pilih mata pelajaran untuk mulai belajar.</p></div>
+    <div id="learning-grade-heading" class="learning-grade-heading" hidden><h3 id="learning-grade-title"></h3><p>Pilih mata pelajaran untuk belajar sesuai contoh materi fase ini.</p></div>
     <div id="learning-grid" class="learning-grid" aria-label="Pilih mata pelajaran" hidden></div>
     <div id="learning-content" class="learning-content" aria-live="polite" hidden></div>
   </div>
@@ -466,7 +517,7 @@ footer a:hover{color:var(--gold)}
           <div class="win"><span class="ic"><svg class="i"><use href="#trophy"/></svg></span><div><b>Anindya Paramantha (kelas 1C)</b><span>Juara ketiga cabang Fashion Show tingkat SD kelas 1–2</span></div></div>
         </div>
         <p>Sekolah menyampaikan terima kasih kepada para guru dan orang tua atas pendampingannya. Semoga prestasi ini memotivasi peserta didik untuk meraih capaian berikutnya.</p>
-        <p class="src" style="margin:0">Sumber: akun Instagram resmi <a href="https://www.instagram.com/sdn133palembang_official/" target="_blank" rel="noopener">@sdn133palembang_official</a>.</p>
+        <p class="src" style="margin:0">Sumber: akun Instagram resmi <a href="https://www.instagram.com/sdn133palembang_official/" target="_blank" rel="noopener noreferrer">@sdn133palembang_official</a>.</p>
       </div>
     </article>
   </div>
@@ -559,12 +610,12 @@ footer a:hover{color:var(--gold)}
       <span class="kick"></span>
       <h2>Lokasi sekolah</h2>
       <div class="row"><svg class="i"><use href="#pin"/></svg><span>Jl. Tanjung Api-api, Perum P dan K, Kel. Kebun Bunga, Kec. Sukarami, Kota Palembang, Sumatera Selatan 30152</span></div>
-      <a class="btn blue" href="https://www.google.com/maps/search/?api=1&amp;query=SD+Negeri+133+Palembang+Kebun+Bunga" target="_blank" rel="noopener">Buka di Google Maps</a>
+      <a class="btn blue" href="https://www.google.com/maps/search/?api=1&amp;query=SD+Negeri+133+Palembang+Kebun+Bunga" target="_blank" rel="noopener noreferrer">Buka di Google Maps</a>
     </div>
     <div class="panel">
       <h3>Informasi kontak</h3>
       <p class="src" style="margin:0 0 8px">Email: <a href="mailto:sdn133palembang@gmail.com">sdn133palembang@gmail.com</a></p>
-      <p class="src" style="margin:0 0 8px"><span class="row" style="gap:8px;margin:0;align-items:center"><svg class="i" style="width:20px;height:20px"><use href="#instagram"/></svg><span>Instagram: <a href="https://www.instagram.com/sdn133palembang_official/" target="_blank" rel="noopener">@sdn133palembang_official</a></span></span></p>
+      <p class="src" style="margin:0 0 8px"><span class="row" style="gap:8px;margin:0;align-items:center"><svg class="i" style="width:20px;height:20px"><use href="#instagram"/></svg><span>Instagram: <a href="https://www.instagram.com/sdn133palembang_official/" target="_blank" rel="noopener noreferrer">@sdn133palembang_official</a></span></span></p>
       <p class="src" style="margin:0">Untuk informasi lebih lanjut, silakan datang langsung ke sekolah.</p>
     </div>
   </div>
@@ -575,7 +626,7 @@ footer a:hover{color:var(--gold)}
   <div class="wrap">
     <div><b>SD Negeri 133 Palembang</b>Beriman dan bertakwa, berwawasan kebangsaan, hidup sehat, serta santun dan percaya diri.<br>Jl. Tanjung Api-api, Kebun Bunga, Sukarami, Palembang 30152</div>
     <div><b>Halaman</b><a href="#tentang">Visi dan misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#media-belajar">Media Belajar</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar sekolah</a></div>
-    <div><b>Informasi</b><a href="#sambutan">Kepala sekolah</a><a href="#ppdb">Pendaftaran</a><a href="#kontak">Lokasi</a><a href="https://www.instagram.com/sdn133palembang_official/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><b>Informasi</b><a href="#sambutan">Kepala sekolah</a><a href="#ppdb">Pendaftaran</a><a href="#kontak">Lokasi</a><a href="https://www.instagram.com/sdn133palembang_official/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     <div class="copy">© 2026 SD Negeri 133 Palembang. Semua hak dilindungi.</div>
   </div>
 </footer>
@@ -619,37 +670,49 @@ var learningSubjects=[
 ];
 
 var learningGrades=[
-  {level:1,icon:"🌟",color:"#db2777",soft:"#fff0f7",description:"Belajar sapaan dasar dan mengenal warna."},
-  {level:2,icon:"📘",color:"#2563eb",soft:"#eff6ff",description:"Latihan kalimat sederhana dan sapaan."},
-  {level:3,icon:"🧩",color:"#7c3aed",soft:"#f5f0ff",description:"Belajar kalimat SPOK, pecahan, dan warna."},
-  {level:4,icon:"🚀",color:"#ea580c",soft:"#fff4e8",description:"Mengenal pola kalimat dan pecahan."},
-  {level:5,icon:"🔬",color:"#15803d",soft:"#effbea",description:"Jelajahi siklus air, pecahan, dan musyawarah."},
-  {level:6,icon:"🏅",color:"#0891b2",soft:"#ecfeff",description:"Belajar pecahan dan musyawarah."}
+  {level:1,phase:"Fase A",icon:"🌟",color:"#db2777",soft:"#fff0f7",description:"Membaca awal, bilangan sampai 20, dan aturan di rumah."},
+  {level:2,phase:"Fase A",icon:"📘",color:"#2563eb",soft:"#eff6ff",description:"Kalimat sederhana, operasi hitung, dan aturan bersama."},
+  {level:3,phase:"Fase B",icon:"🧩",color:"#7c3aed",soft:"#f5f0ff",description:"Kalimat SPOK, pecahan awal, tumbuhan, dan hak-kewajiban."},
+  {level:4,phase:"Fase B",icon:"🚀",color:"#ea580c",soft:"#fff4e8",description:"Ide pokok, pecahan, perubahan energi, dan keberagaman."},
+  {level:5,phase:"Fase C",icon:"🔬",color:"#15803d",soft:"#effbea",description:"Teks informasi, pecahan, siklus air, dan musyawarah."},
+  {level:6,phase:"Fase C",icon:"🏅",color:"#0891b2",soft:"#ecfeff",description:"Teks eksplanasi, pecahan, tata surya, dan musyawarah."}
 ];
 var learningSubjectGrades={
-  "bahasa-indonesia":[2,3,4],
-  "matematika":[3,4,5,6],
-"ipas":[5],
-"pancasila":[5,6],
+  "bahasa-indonesia":[1,2,3,4,5,6],
+  "matematika":[1,2,3,4,5,6],
+  "ipas":[3,4,5,6],
+  "pancasila":[1,2,3,4,5,6],
   "bahasa-inggris":[1,2,3],
-"seni-budaya":[1,3]
+  "seni-budaya":[1,2,3,4,5,6]
 };
 var learningVideosByGrade={
 "bahasa-indonesia":{
-  2:{videoId:"LN_yFImGQIE",videoTitle:"Mengenal Subjek, Predikat, Objek - Bahasa Indonesia Kelas 2",videoAuthor:"Aulia Kharisma"},
+  1:{videoId:"kr4HnYyhGtE",videoTitle:"Membaca dan Menulis Permulaan - Bahasa Indonesia Kelas 1",videoAuthor:"indahwati_indah"},
+  2:{videoId:"OkdAPqiPwCk",videoTitle:"Kalimat S-P-O - Bahasa Indonesia Kelas 2",videoAuthor:"Dhona Suci"},
   3:{videoId:"RaEPF44oyJQ",videoTitle:"Kalimat SPOK - Bahasa Indonesia Kelas 3",videoAuthor:"Cindy Amelia"},
-  4:{videoId:"LN_yFImGQIE",videoTitle:"Mengenal Subjek, Predikat, Objek - Bahasa Indonesia Kelas 4",videoAuthor:"Aulia Kharisma"}
+  4:{videoId:"RVCdqm6mY2w",videoTitle:"Ide Pokok dan Ide Pendukung - Bahasa Indonesia Kelas 4",videoAuthor:"Anis Fatihatul"},
+  5:{videoId:"1cPNMAvKsQM",videoTitle:"Informasi, Ide Pokok, dan Ide Pendukung dalam Teks - Kelas 5",videoAuthor:"DIANOFFICIAL 94"},
+  6:{videoId:"rBMe8DctYQY",videoTitle:"Mengenal Teks Eksplanasi - Bahasa Indonesia Kelas 6",videoAuthor:"Video Materi SD"}
 },
 "matematika":{
+  1:{videoId:"EWAUIsTZkjk",videoTitle:"Ayo Membilang Sampai dengan 20 - Matematika Kelas 1",videoAuthor:"Belajar Bersama Mutiara"},
+  2:{videoId:"q9Puu0EQa4w",videoTitle:"Penjumlahan dan Pengurangan - Matematika Kelas 2 SD",videoAuthor:"Haivieeee"},
   3:{videoId:"mpDIA2OQjUc",videoTitle:"Belajar Pecahan Sederhana Kelas 3 SD",videoAuthor:"Ria Dewi Saptini"},
   4:{videoId:"cayLRlWanVk",videoTitle:"Pengertian Pecahan - Matematika Kelas 4 SD",videoAuthor:"Tri Dewi08"},
   5:{videoId:"4VFsHwtJY30",videoTitle:"Penjumlahan dan Pengurangan Pecahan - Matematika Kelas 5",videoAuthor:"Nita Cahyo"},
   6:{videoId:"pleXhmmfSyE",videoTitle:"Matematika Kelas 6 SD - Pecahan",videoAuthor:"YOHANES INSAN PEMBELAJAR"}
 },
 "ipas":{
-  5:{videoId:"VOI-D2yO8FE",videoTitle:"Video Pembelajaran Siklus Air untuk SD Kelas 5",videoAuthor:"Smartutor Indonesia"}
+  3:{videoId:"_3_2GKFHgec",videoTitle:"Bagian-bagian Tumbuhan dan Fungsinya - IPAS",videoAuthor:"MISS IMAS"},
+  4:{videoId:"kvxxeCJ1vx0",videoTitle:"Perubahan Energi di Sekitar Kita - IPAS Kelas IV Fase B",videoAuthor:"Vivimuliasari"},
+  5:{videoId:"VOI-D2yO8FE",videoTitle:"Video Pembelajaran Siklus Air untuk SD Kelas 5",videoAuthor:"Smartutor Indonesia"},
+  6:{videoId:"U7gzEifk8iQ",videoTitle:"Menjelajahi Bumi, Matahari, dan Bulan - IPAS Kelas 6",videoAuthor:"Video Materi SD"}
 },
 "pancasila":{
+  1:{videoId:"doOB_9fJCZQ",videoTitle:"Aturan di Rumah - Pendidikan Pancasila Kelas 1",videoAuthor:"Bunda Kiki"},
+  2:{videoId:"8lO6C2hpQYs",videoTitle:"Aturan di Rumah dan di Sekolah - Pendidikan Pancasila Kelas 2",videoAuthor:"Sucitaputry"},
+  3:{videoId:"f6_g4NW0xuU",videoTitle:"Aturan, Hak, dan Kewajiban di Rumah - Pendidikan Pancasila Kelas 3",videoAuthor:"EdukaSite"},
+  4:{videoId:"Egam_63F108",videoTitle:"Keragaman Budaya - Pendidikan Pancasila Kelas 4",videoAuthor:"Sumber Belajar"},
   5:{videoId:"bsbUW5W2OLo",videoTitle:"Praktik Musyawarah - Pendidikan Pancasila Kelas 5",videoAuthor:"Learning vi"},
   6:{videoId:"nyw9MbbmL6U",videoTitle:"Musyawarah untuk Mufakat - Pendidikan Pancasila Kelas 6",videoAuthor:"Ibu Guru Fitri"}
 },
@@ -660,7 +723,11 @@ var learningVideosByGrade={
 },
 "seni-budaya":{
   1:{videoId:"WqpmJI0BEPw",videoTitle:"Mengenal Warna Primer dan Sekunder - Seni Rupa Kelas 1 SD",videoAuthor:"trika andriani"},
-  3:{videoId:"-dpmHs_bYsk",videoTitle:"Eksplorasi Warna Primer dan Sekunder - Seni Rupa Kelas 3",videoAuthor:"Alifa Putri"}
+  2:{videoId:"5tafmDuihs4",videoTitle:"Perbedaan Motif dan Pola - Seni Rupa Kelas 2",videoAuthor:"Ukhailiah"},
+  3:{videoId:"-dpmHs_bYsk",videoTitle:"Eksplorasi Warna Primer dan Sekunder - Seni Rupa Kelas 3",videoAuthor:"Alifa Putri"},
+  4:{videoId:"H6W81rHLw3E",videoTitle:"Karya Seni Rupa 2 Dimensi dan 3 Dimensi - Kelas 4",videoAuthor:"Timur Berbagi"},
+  5:{videoId:"QR-Ctuz7LSU",videoTitle:"Menggambar Objek Tumbuhan dengan Prinsip Proporsi - Seni Rupa Kelas 5",videoAuthor:"Guru Belajar86 Media"},
+  6:{videoId:"GB6a4u9ehOs",videoTitle:"Unsur Seni Rupa - Seni Rupa Kelas 6",videoAuthor:"Aulia Kharisma"}
 }
 };
 var learningMaterialsByGrade={
@@ -708,6 +775,9 @@ var learningMaterialsByGrade={
     ]
   }
 },
+"ipas":{},
+"pancasila":{},
+"seni-budaya":{},
 "bahasa-inggris":{
   1:{
     lessonTitle:"Sapaan sederhana",
@@ -741,6 +811,208 @@ var learningMaterialsByGrade={
   }
   }
 };
+learningMaterialsByGrade["bahasa-indonesia"][1]={
+  lessonTitle:"Membaca suku kata sederhana",
+  lesson:"Kata dapat dibaca dengan menggabungkan suku kata. Contohnya, bu dan ku dibaca menjadi buku. Bacalah perlahan dari kiri ke kanan, lalu ulangi sampai lancar.",
+  takeaway:"Gabungkan bunyi suku kata untuk membaca kata sederhana, misalnya bo-la dan bu-ku.",
+  questions:[
+    {text:"Suku kata bu dan ku jika digabung menjadi ...",options:["buku","kubu","baku","buka"],answer:0},
+    {text:"Kata “bola” terdiri dari suku kata ...",options:["bo-la","bol-a","b-ola","b-o-l-a"],answer:0},
+    {text:"Kita membaca tulisan dari arah ...",options:["Kanan ke kiri","Kiri ke kanan","Bawah ke atas","Belakang ke depan"],answer:1}
+  ]
+};
+learningMaterialsByGrade["bahasa-indonesia"][2]={
+  lessonTitle:"Menyusun kalimat sederhana",
+  lesson:"Kalimat sederhana menyampaikan satu pikiran dengan jelas. Awali kalimat dengan huruf kapital dan akhiri dengan tanda baca yang sesuai. Contoh: “Siti makan roti.”",
+  takeaway:"Kalimat diawali huruf kapital dan diakhiri tanda titik jika bukan pertanyaan atau seruan.",
+  questions:[
+    {text:"Penulisan kalimat yang benar adalah ...",options:["andi bermain bola.","Andi bermain bola.","andi bermain bola","Andi bermain bola"],answer:1},
+    {text:"Tanda baca untuk mengakhiri kalimat berita adalah ...",options:["Tanda titik","Tanda tanya","Tanda koma","Tanda petik"],answer:0},
+    {text:"Pada kalimat “Rina membaca buku”, siapa yang membaca?",options:["Buku","Membaca","Rina","Kalimat"],answer:2}
+  ]
+};
+learningMaterialsByGrade["bahasa-indonesia"][4]={
+  lessonTitle:"Menemukan ide pokok",
+  lesson:"Ide pokok adalah gagasan utama dalam sebuah paragraf. Kalimat lain dapat berisi ide pendukung berupa penjelasan atau contoh. Baca seluruh paragraf untuk mengetahui hal yang paling banyak dibahas.",
+  takeaway:"Tanyakan, “Paragraf ini terutama membahas apa?” untuk menemukan ide pokok.",
+  questions:[
+    {text:"Ide pokok adalah ...",options:["Gagasan utama paragraf","Judul buku","Nama pengarang","Kalimat penutup saja"],answer:0},
+    {text:"Kalimat yang menjelaskan ide pokok disebut ...",options:["Kalimat tanya","Ide pendukung","Kata sapaan","Kalimat perintah"],answer:1},
+    {text:"Cara yang baik untuk menemukan ide pokok adalah ...",options:["Membaca satu kata saja","Membaca seluruh paragraf","Melihat gambar saja","Menghitung jumlah huruf"],answer:1}
+  ]
+};
+learningMaterialsByGrade["bahasa-indonesia"][5]={
+  lessonTitle:"Memahami teks informasi",
+  lesson:"Teks informasi menyampaikan fakta tentang suatu hal. Ide pokok menyatakan inti pembahasan, sedangkan ide pendukung memberikan rincian, alasan, atau contoh. Pastikan informasi sesuai dengan isi teks.",
+  takeaway:"Bedakan inti informasi dari rincian pendukung, dan jangan menambahkan fakta yang tidak ada di teks.",
+  questions:[
+    {text:"Tujuan utama teks informasi adalah ...",options:["Menyampaikan informasi atau fakta","Mengajak bermain tanpa penjelasan","Menyembunyikan pokok cerita","Menuliskan percakapan saja"],answer:0},
+    {text:"Rincian yang menjelaskan gagasan utama disebut ...",options:["Ide pendukung","Tokoh utama","Latar tempat","Kata ulang"],answer:0},
+    {text:"Informasi yang tepat saat merangkum teks harus ...",options:["Sesuai isi teks","Selalu ditambah pendapat sendiri","Berbeda dari teks","Hanya berupa judul"],answer:0}
+  ]
+};
+learningMaterialsByGrade["bahasa-indonesia"][6]={
+  lessonTitle:"Mengenal teks eksplanasi",
+  lesson:"Teks eksplanasi menjelaskan bagaimana atau mengapa suatu peristiwa terjadi. Isinya disusun secara runtut, misalnya menjelaskan proses hujan dari penguapan air hingga turunnya hujan.",
+  takeaway:"Teks eksplanasi menjelaskan proses atau sebab-akibat suatu peristiwa dengan urutan yang jelas.",
+  questions:[
+    {text:"Teks eksplanasi menjelaskan ...",options:["Proses atau sebab terjadinya peristiwa","Daftar belanja","Percakapan tokoh saja","Petunjuk bermain tanpa urutan"],answer:0},
+    {text:"Bagian penjelasan dalam teks eksplanasi sebaiknya disusun ...",options:["Secara runtut","Secara acak","Tanpa hubungan","Hanya dengan gambar"],answer:0},
+    {text:"Peristiwa yang dapat dijelaskan dalam teks eksplanasi adalah ...",options:["Proses terjadinya hujan","Daftar nama teman","Jadwal piket saja","Ucapan salam"],answer:0}
+  ]
+};
+learningMaterialsByGrade["matematika"][1]={
+  lessonTitle:"Membilang sampai 20",
+  lesson:"Bilangan digunakan untuk menyatakan banyak benda dan urutannya. Hitung benda satu per satu, lalu sebutkan bilangannya. Setelah 18 adalah 19, kemudian 20.",
+  visual:"🔢🧸",
+  visualLabel:"Menghitung benda dan angka",
+  takeaway:"Hitung setiap benda satu kali dan ucapkan urutan bilangan dengan benar.",
+  questions:[
+    {text:"Bilangan setelah 19 adalah ...",options:["18","20","21","29"],answer:1},
+    {text:"Berapakah hasil 7 + 5?",options:["11","12","13","14"],answer:1},
+    {text:"Bilangan sebelum 12 adalah ...",options:["10","11","13","14"],answer:1}
+  ]
+};
+learningMaterialsByGrade["matematika"][2]={
+  lessonTitle:"Penjumlahan dan pengurangan",
+  lesson:"Penjumlahan menggabungkan beberapa kelompok benda. Pengurangan mencari sisa atau selisih. Kamu dapat menggunakan gambar, benda, atau nilai tempat untuk membantu menghitung.",
+  visual:"🧮➕➖",
+  visualLabel:"Alat hitung dengan tanda tambah dan kurang",
+  takeaway:"Periksa kembali hitungan dengan menghitung benda atau menggunakan operasi kebalikannya.",
+  questions:[
+    {text:"Berapakah hasil 25 + 13?",options:["28","38","48","39"],answer:1},
+    {text:"Berapakah hasil 46 - 21?",options:["25","35","27","24"],answer:0},
+    {text:"Ada 30 kelereng, 10 diberikan kepada teman. Sisanya ...",options:["10","15","20","40"],answer:2}
+  ]
+};
+learningMaterialsByGrade["ipas"][3]={
+  lessonTitle:"Bagian tumbuhan dan fungsinya",
+  lesson:"Akar membantu tumbuhan berdiri dan menyerap air dari tanah. Batang menopang tumbuhan, daun membantu tumbuhan membuat makanan, dan bunga dapat berkembang menjadi buah yang berisi biji.",
+  takeaway:"Setiap bagian tumbuhan memiliki fungsi; rawat tumbuhan dengan cukup air dan cahaya.",
+  questions:[
+    {text:"Bagian tumbuhan yang menyerap air dari tanah adalah ...",options:["Akar","Bunga","Buah","Daun"],answer:0},
+    {text:"Bagian yang membantu menopang tumbuhan adalah ...",options:["Biji","Batang","Buah","Kelopak"],answer:1},
+    {text:"Daun membantu tumbuhan untuk ...",options:["Membuat makanan","Menyerap air langsung dari tanah","Berpindah tempat","Mengambil batu"],answer:0}
+  ]
+};
+learningMaterialsByGrade["ipas"][4]={
+  lessonTitle:"Perubahan energi di sekitar kita",
+  lesson:"Energi dapat berubah bentuk. Pada lampu, energi listrik berubah menjadi cahaya dan panas. Pada kipas angin, energi listrik berubah menjadi energi gerak. Perubahan energi membantu berbagai alat bekerja.",
+  visual:"💡⚡🌀",
+  visualLabel:"Lampu dan kipas yang menggunakan energi listrik",
+  takeaway:"Kenali perubahan energi dari fungsi alat, misalnya listrik menjadi cahaya pada lampu.",
+  questions:[
+    {text:"Pada lampu, energi listrik terutama berubah menjadi ...",options:["Cahaya","Bunyi saja","Gerak air","Energi tanah"],answer:0},
+    {text:"Kipas angin mengubah energi listrik menjadi energi ...",options:["Gerak","Makanan","Tanah","Air"],answer:0},
+    {text:"Energi yang kita peroleh dari makanan membantu tubuh untuk ...",options:["Beraktivitas","Berubah menjadi batu","Menghilangkan cahaya","Menghentikan gerak"],answer:0}
+  ]
+};
+learningMaterialsByGrade["ipas"][6]={
+  lessonTitle:"Bumi, Matahari, dan Bulan",
+  lesson:"Bumi berputar pada porosnya sehingga terjadi siang dan malam. Bumi bergerak mengelilingi Matahari, sedangkan Bulan bergerak mengelilingi Bumi. Matahari menjadi sumber cahaya dan panas bagi Bumi.",
+  visual:"🌍☀️🌙",
+  visualLabel:"Bumi, Matahari, dan Bulan dalam tata surya",
+  takeaway:"Rotasi Bumi menyebabkan pergantian siang dan malam.",
+  questions:[
+    {text:"Pergantian siang dan malam terjadi karena ...",options:["Bumi berputar pada porosnya","Bulan berhenti bergerak","Matahari mengelilingi kelas","Awan menutupi langit"],answer:0},
+    {text:"Bulan bergerak mengelilingi ...",options:["Bumi","Mars","Awan","Bintang"],answer:0},
+    {text:"Sumber cahaya dan panas utama bagi Bumi adalah ...",options:["Bulan","Matahari","Awan","Gunung"],answer:1}
+  ]
+};
+learningMaterialsByGrade["pancasila"][1]={
+  lessonTitle:"Aturan di rumah",
+  lesson:"Aturan membantu kegiatan di rumah berjalan tertib dan aman. Contohnya merapikan mainan setelah digunakan, berbicara sopan, dan membantu sesuai kemampuan.",
+  visual:"🏠👨‍👩‍👧",
+  visualLabel:"Keluarga bekerja sama di rumah",
+  takeaway:"Patuhi aturan dengan kesadaran dan lakukan tanggung jawab sesuai kemampuan.",
+  questions:[
+    {text:"Setelah bermain, sebaiknya kita ...",options:["Merapikan mainan","Meninggalkan mainan berserakan","Menyembunyikan mainan","Menyalahkan teman"],answer:0},
+    {text:"Aturan di rumah dibuat agar kegiatan menjadi ...",options:["Tertib dan aman","Membingungkan","Selalu ramai","Tidak teratur"],answer:0},
+    {text:"Saat berbicara kepada anggota keluarga, kita bersikap ...",options:["Sopan","Kasar","Acuh","Mengejek"],answer:0}
+  ]
+};
+learningMaterialsByGrade["pancasila"][2]={
+  lessonTitle:"Aturan di rumah dan sekolah",
+  lesson:"Aturan berlaku di rumah maupun di sekolah. Di sekolah, contohnya datang tepat waktu, menjaga kebersihan, dan mendengarkan saat guru atau teman berbicara.",
+  visual:"🏫🧹",
+  visualLabel:"Murid menjaga kebersihan sekolah",
+  takeaway:"Mematuhi aturan menunjukkan sikap tanggung jawab terhadap diri sendiri dan orang lain.",
+  questions:[
+    {text:"Contoh mematuhi aturan di sekolah adalah ...",options:["Datang tepat waktu","Membuang sampah sembarangan","Mengganggu teman belajar","Tidak menjaga alat kelas"],answer:0},
+    {text:"Jika melihat sampah di kelas, kita sebaiknya ...",options:["Membuangnya ke tempat sampah","Menyembunyikannya","Melemparnya ke teman","Membiarkannya"],answer:0},
+    {text:"Saat teman berbicara, kita sebaiknya ...",options:["Mendengarkan","Berteriak","Memotong terus","Pergi tanpa izin"],answer:0}
+  ]
+};
+learningMaterialsByGrade["pancasila"][3]={
+  lessonTitle:"Hak dan kewajiban",
+  lesson:"Hak adalah sesuatu yang patut kita terima, sedangkan kewajiban adalah sesuatu yang harus kita lakukan. Di rumah, anak berhak mendapat kasih sayang dan berkewajiban membantu menjaga kerapian sesuai kemampuannya.",
+  takeaway:"Hak dan kewajiban perlu dijalankan secara seimbang serta saling menghormati.",
+  questions:[
+    {text:"Mendapat perlindungan dari keluarga merupakan ...",options:["Hak","Hukuman","Larangan","Tugas piket"],answer:0},
+    {text:"Merapikan barang sendiri termasuk ...",options:["Kewajiban","Hadiah","Hak orang lain","Permainan"],answer:0},
+    {text:"Sikap yang tepat terhadap hak teman adalah ...",options:["Menghormatinya","Mengambilnya","Mengabaikannya","Menertawakannya"],answer:0}
+  ]
+};
+learningMaterialsByGrade["pancasila"][4]={
+  lessonTitle:"Menghargai keragaman budaya",
+  lesson:"Indonesia memiliki beragam bahasa, pakaian, tarian, makanan, dan kebiasaan daerah. Kita dapat mengenal perbedaan itu dengan rasa ingin tahu dan menghormati teman tanpa mengejek.",
+  visual:"🧑🏽‍🤝‍🧑🏻🎭",
+  visualLabel:"Anak-anak dari berbagai latar budaya berteman",
+  takeaway:"Berbeda-beda tetapi tetap saling menghargai dan hidup rukun.",
+  questions:[
+    {text:"Sikap yang tepat terhadap budaya daerah lain adalah ...",options:["Menghargai","Mengejek","Melarang teman bercerita","Menganggapnya buruk"],answer:0},
+    {text:"Keragaman budaya Indonesia sebaiknya menjadi alasan untuk ...",options:["Saling mengenal dan menghormati","Bertengkar","Memilih-milih teman","Merendahkan daerah lain"],answer:0},
+    {text:"Jika teman memiliki kebiasaan berbeda, kita sebaiknya ...",options:["Bersikap sopan dan menghormati","Menertawakannya","Menjauhinya","Memaksanya berubah"],answer:0}
+  ]
+};
+learningMaterialsByGrade["seni-budaya"][2]={
+  lessonTitle:"Mengenal motif dan pola",
+  lesson:"Motif adalah bentuk atau gambar yang menjadi hiasan. Pola adalah susunan motif yang diulang secara teratur. Motif dapat dibuat dari garis, bentuk, tumbuhan, atau benda di sekitar.",
+  visual:"🔶🔷🔶",
+  visualLabel:"Bentuk-bentuk yang disusun menjadi pola berulang",
+  takeaway:"Amati bentuk dan urutan motif untuk mengetahui pola yang berulang.",
+  questions:[
+    {text:"Pola adalah susunan bentuk yang ...",options:["Diulang secara teratur","Diletakkan sembarangan","Selalu dihapus","Tidak memiliki urutan"],answer:0},
+    {text:"Motif dapat digunakan sebagai ...",options:["Hiasan","Alat ukur suhu","Bahan makanan","Alat tulis"],answer:0},
+    {text:"Bentuk berikutnya pada pola lingkaran-bintang-lingkaran-bintang adalah ...",options:["Lingkaran","Segitiga","Persegi","Garis"],answer:0}
+  ]
+};
+learningMaterialsByGrade["seni-budaya"][4]={
+  lessonTitle:"Karya dua dimensi dan tiga dimensi",
+  lesson:"Karya dua dimensi memiliki panjang dan lebar, seperti gambar atau lukisan pada kertas. Karya tiga dimensi memiliki panjang, lebar, dan tinggi sehingga dapat dilihat dari beberapa sisi, seperti patung atau model.",
+  visual:"🖼️🗿",
+  visualLabel:"Contoh karya gambar dan patung",
+  takeaway:"Gambar pada bidang datar termasuk dua dimensi; patung termasuk tiga dimensi.",
+  questions:[
+    {text:"Lukisan pada kertas termasuk karya ...",options:["Dua dimensi","Tiga dimensi","Tanpa dimensi","Empat dimensi"],answer:0},
+    {text:"Karya yang memiliki panjang, lebar, dan tinggi adalah ...",options:["Patung","Gambar di kertas","Foto datar","Garis"],answer:0},
+    {text:"Benda yang termasuk karya tiga dimensi adalah ...",options:["Model dari tanah liat","Gambar di buku","Poster","Lukisan"],answer:0}
+  ]
+};
+learningMaterialsByGrade["seni-budaya"][5]={
+  lessonTitle:"Menggambar dengan proporsi",
+  lesson:"Proporsi adalah perbandingan ukuran antarbagian dalam sebuah gambar. Saat menggambar tumbuhan, perhatikan ukuran batang, daun, bunga, dan bagian lain agar tampak seimbang dan sesuai dengan objek yang diamati.",
+  visual:"🌿✏️",
+  visualLabel:"Mengamati dan menggambar tumbuhan",
+  takeaway:"Amati objek terlebih dahulu, lalu jaga perbandingan ukuran bagian-bagiannya.",
+  questions:[
+    {text:"Proporsi dalam gambar berkaitan dengan ...",options:["Perbandingan ukuran bagian","Nama pembuat saja","Warna kertas","Jumlah alat gambar"],answer:0},
+    {text:"Agar gambar sesuai objek, kita sebaiknya ...",options:["Mengamati bentuk dan ukuran objek","Menggambar tanpa melihat objek","Mengubah semua ukuran secara acak","Menghapus semua detail"],answer:0},
+    {text:"Jika daun digambar jauh lebih besar dari batang tanpa alasan, proporsi gambar dapat terlihat ...",options:["Kurang seimbang","Lebih rapi","Selalu benar","Tidak berubah"],answer:0}
+  ]
+};
+learningMaterialsByGrade["seni-budaya"][6]={
+  lessonTitle:"Mengenal unsur seni rupa",
+  lesson:"Karya seni rupa tersusun dari unsur seperti titik, garis, bentuk, warna, tekstur, dan ruang. Unsur-unsur tersebut dapat diatur untuk menyampaikan suasana atau gagasan dalam sebuah karya.",
+  visual:"🎨〰️🟠",
+  visualLabel:"Garis, bentuk, dan warna dalam karya seni rupa",
+  takeaway:"Perhatikan unsur yang digunakan seniman dan bagaimana unsur itu membentuk karya.",
+  questions:[
+    {text:"Unsur seni rupa yang menunjukkan kesan halus atau kasar adalah ...",options:["Tekstur","Irama lagu","Tempo","Nada"],answer:0},
+    {text:"Merah, kuning, dan biru termasuk unsur ...",options:["Warna","Ruang","Tekstur","Garis"],answer:0},
+    {text:"Garis, bentuk, dan warna dapat digunakan untuk ...",options:["Menyusun karya seni rupa","Mengukur berat benda","Menghitung waktu","Mengubah nada"],answer:0}
+  ]
+};
 var learningGradeGrid=document.getElementById("learning-grade-grid");
 var learningGrid=document.getElementById("learning-grid");
 var learningContent=document.getElementById("learning-content");
@@ -753,18 +1025,19 @@ function renderGradeCards(){
   learningGradeGrid.innerHTML=learningGrades.map(function(grade){
     return '<button class="learning-grade-card" type="button" data-grade="'+grade.level+'" aria-pressed="false" style="--grade:'+grade.color+';--grade-soft:'+grade.soft+'">'+
       '<span class="learning-grade-icon" aria-hidden="true">'+grade.icon+'</span>'+
-      '<strong>Kelas '+grade.level+' SD</strong><span>'+grade.description+'</span></button>';
+      '<span class="learning-phase">'+grade.phase+'</span><strong>Kelas '+grade.level+' SD</strong><span>'+grade.description+'</span></button>';
   }).join("");
 }
 
 function renderSubjectCards(){
+  var grade=learningGrades.find(function(item){return item.level===activeGrade});
   var availableSubjects=learningSubjects.filter(function(subject){
     return learningSubjectGrades[subject.id].includes(activeGrade);
   });
   learningGrid.innerHTML=availableSubjects.map(function(subject){
     return '<article class="learning-card" data-subject="'+subject.id+'" style="--subject:'+subject.color+';--subject-soft:'+subject.soft+'">'+
       '<span class="learning-icon" aria-hidden="true">'+subject.icon+'</span>'+
-      '<h3>'+subject.name+'</h3><p>'+subject.description+'</p><span class="learning-level">Materi pilihan Kelas '+activeGrade+'</span>'+
+      '<h3>'+subject.name+'</h3><p>'+subject.description+'</p><span class="learning-level">Materi pilihan '+grade.phase+' · Kelas '+activeGrade+'</span>'+
       '<button class="btn" type="button" data-open-subject="'+subject.id+'">Mulai belajar <span aria-hidden="true">→</span></button></article>';
   }).join("");
   learningGrid.hidden=false;
@@ -772,6 +1045,7 @@ function renderSubjectCards(){
 
 function renderLearningContent(subject){
   var video=learningVideosByGrade[subject.id][activeGrade];
+  var grade=learningGrades.find(function(item){return item.level===activeGrade});
   var material=(learningMaterialsByGrade[subject.id]||{})[activeGrade]||{};
   subject=Object.assign({},subject,material,video);
   activeSubject=subject;
@@ -779,7 +1053,7 @@ function renderLearningContent(subject){
   learningContent.style.setProperty("--subject",subject.color);
   learningContent.style.setProperty("--subject-soft",subject.soft);
   learningContent.innerHTML=
-    '<div class="learning-content-head"><div><h3 id="learning-title">'+subject.icon+' '+subject.name+' · Kelas '+activeGrade+'</h3><p>Pilih tab untuk membaca materi, menonton video, atau mengerjakan kuis.</p></div></div>'+
+    '<div class="learning-content-head"><div><h3 id="learning-title">'+subject.icon+' '+subject.name+' · Kelas '+activeGrade+'</h3><p>'+grade.phase+' Kurikulum Merdeka · pilih tab untuk membaca materi, menonton video, atau mengerjakan kuis.</p></div></div>'+
     '<div class="learning-tabs" role="tablist" aria-label="Konten '+subject.name+'">'+
       '<button class="learning-tab" id="tab-materi" type="button" role="tab" aria-selected="true" aria-controls="panel-materi" data-learning-tab="materi">📖 Materi</button>'+
       '<button class="learning-tab" id="tab-video" type="button" role="tab" aria-selected="false" aria-controls="panel-video" data-learning-tab="video" tabindex="-1">▶ Video</button>'+
@@ -816,7 +1090,8 @@ learningGradeGrid.addEventListener("click",function(event){
   activeSubject=null;
   learningContent.hidden=true;
   learningGradeHeading.hidden=false;
-  learningGradeTitle.textContent="Mata pelajaran Kelas "+activeGrade;
+  var selectedGrade=learningGrades.find(function(grade){return grade.level===activeGrade});
+  learningGradeTitle.textContent="Mata pelajaran Kelas "+activeGrade+" · "+selectedGrade.phase;
   learningGradeGrid.querySelectorAll("[data-grade]").forEach(function(card){
     card.setAttribute("aria-pressed",String(Number(card.dataset.grade)===activeGrade));
   });
