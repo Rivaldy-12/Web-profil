@@ -86,7 +86,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .brand small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
 .mark{width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;object-fit:contain;padding:2px}
 nav{display:flex;align-items:center;gap:4px}
-nav a{text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted);padding:8px 10px;border-radius:10px;transition:color .18s ease,background .18s ease}
+nav a{display:block;cursor:pointer;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted);padding:8px 10px;border-radius:10px;transition:color .18s ease,background .18s ease}
 nav a:hover{color:var(--accent);background:var(--alt)}
 nav a.cta{background:var(--blue);color:#fff;margin-left:8px}
 nav a.cta:hover{background:var(--navy);color:#fff}
@@ -133,6 +133,8 @@ nav a.cta:hover{background:var(--navy);color:#fff}
 .program-photo{margin:18px 0 0;background:var(--alt);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .program-photo img{display:block;width:100%;height:clamp(220px,32vw,360px);object-fit:contain}
 .program-photo figcaption{margin-top:8px;color:var(--muted);font-size:.88rem}
+.extracurricular-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.extracurricular-photos .program-photo{min-width:0;margin:0}
 .program-card ul.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
 .program-card ul.events li{margin:0}
 .program-note{margin-top:14px;padding:13px 15px;border-radius:14px;background:var(--alt);color:var(--muted);font-size:.92rem}
@@ -272,7 +274,7 @@ footer a:hover{color:var(--gold)}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
 }
-@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid,.learning-grid{grid-template-columns:1fr}.learning-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.program-card ul.events,.quiz-options{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}.learning-card{min-height:0}.learning-content-head{display:block}.brand{gap:8px;font-size:.92rem}.brand small{font-size:.72rem}.mark{width:40px;height:40px}.burger{padding:8px 11px}.hero h1{font-size:clamp(2rem,9vw,2.7rem)}.gender{flex-wrap:wrap;gap:14px}.ppdb-step,.program-card,.goal-card,.learning-card,.learning-grade-card,.panel,.news>div{min-width:0}.panel td:last-child,.row span,.win>div{overflow-wrap:anywhere}}
+@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid,.learning-grid{grid-template-columns:1fr}.learning-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.program-card ul.events,.quiz-options{grid-template-columns:1fr}.extracurricular-photos{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}.learning-card{min-height:0}.learning-content-head{display:block}.brand{gap:8px;font-size:.92rem}.brand small{font-size:.72rem}.mark{width:40px;height:40px}.burger{padding:8px 11px}.hero h1{font-size:clamp(2rem,9vw,2.7rem)}.gender{flex-wrap:wrap;gap:14px}.ppdb-step,.program-card,.goal-card,.learning-card,.learning-grade-card,.panel,.news>div{min-width:0}.panel td:last-child,.row span,.win>div{overflow-wrap:anywhere}}
 @media (max-width:650px){.ppdb-timeline{gap:14px}.ppdb-timeline li{grid-template-columns:46px minmax(0,1fr);gap:12px}.ppdb-timeline::before{left:22px}.ppdb-step-number{width:46px;height:46px;border-width:4px;font-size:.82rem}.ppdb-step{padding:18px}.ppdb-note{padding:18px}.ppdb-cta .cta-band{padding:24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goal-card,.program-card,.gallery-card,.gallery-card img,.learning-card,.learning-grade-card{transition:none}.goal-card:hover,.program-card:hover,.gallery-card:hover,.gallery-card:hover img,.learning-card:hover,.learning-card.is-active,.learning-grade-card:hover,.learning-grade-card[aria-pressed="true"]{transform:none}}
 </style>
@@ -295,7 +297,7 @@ footer a:hover{color:var(--gold)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#atas"><img class="mark" src="assets/Logo%20sd.jpeg" width="46" height="46" alt="Logo SD Negeri 133 Palembang"><span>SD Negeri 133 Palembang<small>Kecamatan Sukarami</small></span></a>
-    <button class="burger" id="bg" aria-expanded="false" aria-controls="nv">Menu</button>
+    <button class="burger" id="bg" type="button" aria-expanded="false" aria-controls="nv">Menu</button>
     <nav id="nv" aria-label="Menu utama"><a href="#tentang">Visi dan misi</a><a href="#tujuan">Tujuan</a><a href="#program">Program</a><a href="#media-belajar">Media Belajar</a><a href="#data">Data sekolah</a><a href="#kabar">Kabar</a><a href="#galeri">Galeri</a><a href="#sambutan">Kepala sekolah</a><a href="#kontak">Lokasi</a><a class="cta" href="#ppdb">Informasi pendaftaran</a></nav>
   </div>
 </header>
@@ -446,14 +448,16 @@ footer a:hover{color:var(--gold)}
           <li>English Club</li>
           <li>Tahfidz</li>
         </ul>
-        <figure class="program-photo">
-          <img src="assets/english%20club.jpeg" width="1600" height="1200" alt="Murid mengikuti kegiatan English Club di dalam kelas" loading="lazy" decoding="async">
-          <figcaption>Kegiatan ekstrakurikuler English Club</figcaption>
-        </figure>
-        <figure class="program-photo">
-          <img src="assets/Tahfidz%20class.jpeg" width="1280" height="960" alt="Murid mengikuti kegiatan kelas Tahfidz di dalam kelas" loading="lazy" decoding="async">
-          <figcaption>Kegiatan ekstrakurikuler Tahfidz</figcaption>
-        </figure>
+        <div class="extracurricular-photos">
+          <figure class="program-photo">
+            <img src="assets/english%20club.jpeg" width="1600" height="1200" alt="Murid mengikuti kegiatan English Club di dalam kelas" loading="lazy" decoding="async">
+            <figcaption>Kegiatan ekstrakurikuler English Club</figcaption>
+          </figure>
+          <figure class="program-photo">
+            <img src="assets/Tahfidz%20class.jpeg" width="1280" height="960" alt="Murid mengikuti kegiatan kelas Tahfidz di dalam kelas" loading="lazy" decoding="async">
+            <figcaption>Kegiatan ekstrakurikuler Tahfidz</figcaption>
+          </figure>
+        </div>
       </article>
     </div>
   </div>
@@ -634,7 +638,7 @@ footer a:hover{color:var(--gold)}
 <script>
 var b=document.getElementById("bg"),nv=document.getElementById("nv");
 b.addEventListener("click",function(){var o=nv.classList.toggle("open");b.setAttribute("aria-expanded",o)});
-nv.addEventListener("click",function(e){if(e.target.tagName==="A"){nv.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+nv.addEventListener("click",function(e){if(!e.target.closest("a"))return;nv.classList.remove("open");b.setAttribute("aria-expanded","false")});
 
 var learningSubjects=[
   {id:"bahasa-indonesia",name:"Bahasa Indonesia",icon:"📚",color:"#2563eb",soft:"#eff6ff",description:"Membaca, memahami kata, dan menyusun kalimat.",lessonTitle:"Kalimat sederhana",lesson:"Kalimat yang baik memiliki makna yang jelas. Kalimat sederhana biasanya memiliki subjek (siapa atau apa) dan predikat (melakukan apa). Contoh: “Rani membaca buku.” Rani adalah subjek, sedangkan membaca adalah predikat.",visual:"🧒📖",visualLabel:"Anak sedang membaca buku",takeaway:"Ingat: mulai kalimat dengan huruf kapital dan akhiri dengan tanda baca yang tepat.",videoId:"LN_yFImGQIE",videoTitle:"Mengenal Subjek, Predikat, Objek - Bahasa Indonesia Kelas 2 dan 4",questions:[
