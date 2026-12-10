@@ -59,6 +59,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1230;--alt:#0f1a40;--surface:#142050;--ink:#eaf0ff;--muted:#a7b3d6;--line:#233069;--accent:#8fb0ff}}
 :root[data-theme="dark"]{--bg:#0a1230;--alt:#0f1a40;--surface:#142050;--ink:#eaf0ff;--muted:#a7b3d6;--line:#233069;--accent:#8fb0ff}
 *{box-sizing:border-box}
+img,video,iframe{max-width:100%}
 html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.75 var(--f)}
 h1,h2,h3{margin:0 0 .5em;line-height:1.15;letter-spacing:-.02em}
@@ -69,7 +70,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .skip-link{position:fixed;top:12px;left:12px;z-index:100;transform:translateY(-160%);padding:10px 16px;border-radius:10px;background:var(--gold);color:#1a1400;font-weight:800;text-decoration:none}
 .skip-link:focus{transform:translateY(0)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(18px,3vw,48px)}
 section{padding:clamp(64px,7vw,88px) 0}
 .alt{background:var(--alt)}
 .kick{display:inline-block;width:44px;height:5px;border-radius:3px;background:var(--gold);margin-bottom:18px}
@@ -255,7 +256,7 @@ footer a:hover{color:var(--gold)}
 .quiz-result h4{margin:0 0 8px}
 .quiz-result p{margin:0}
 .quiz-result strong{color:var(--accent)}
-@media (max-width:1280px){
+@media (max-width:1536px){
   .burger{display:block}
   nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px 24px 22px;border-bottom:1px solid var(--line)}
   nav.open{display:flex}nav a.cta{margin:8px 0 0;text-align:center}
@@ -265,13 +266,14 @@ footer a:hover{color:var(--gold)}
   .learning-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .learning-grade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .data,.head,.loc,footer .wrap,.misi,.news{grid-template-columns:1fr}
+  .lesson-layout{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}
   .hero{padding:64px 0 112px;background:linear-gradient(180deg,rgba(7,22,55,.76),rgba(7,22,55,.94)),url("assets/sklh%201.jpeg") center/cover no-repeat}
   .avatar{max-width:220px}
   section{padding:60px 0}.visi,.cta-band{padding:28px}
   .util .wrap span:last-child{display:none}
 }
-@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid,.learning-grid{grid-template-columns:1fr}.learning-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.program-card ul.events,.quiz-options{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}.learning-card{min-height:0}.learning-content-head{display:block}}
+@media (max-width:650px){.goal-grid,.program-grid,.gallery-grid,.learning-grid{grid-template-columns:1fr}.learning-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.program-card ul.events,.quiz-options{grid-template-columns:1fr}.wrap{padding-right:18px;padding-left:18px}.panel{padding:22px}.learning-card{min-height:0}.learning-content-head{display:block}.brand{gap:8px;font-size:.92rem}.brand small{font-size:.72rem}.mark{width:40px;height:40px}.burger{padding:8px 11px}.hero h1{font-size:clamp(2rem,9vw,2.7rem)}.gender{flex-wrap:wrap;gap:14px}.ppdb-step,.program-card,.goal-card,.learning-card,.learning-grade-card,.panel,.news>div{min-width:0}.panel td:last-child,.row span,.win>div{overflow-wrap:anywhere}}
 @media (max-width:650px){.ppdb-timeline{gap:14px}.ppdb-timeline li{grid-template-columns:46px minmax(0,1fr);gap:12px}.ppdb-timeline::before{left:22px}.ppdb-step-number{width:46px;height:46px;border-width:4px;font-size:.82rem}.ppdb-step{padding:18px}.ppdb-note{padding:18px}.ppdb-cta .cta-band{padding:24px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goal-card,.program-card,.gallery-card,.gallery-card img,.learning-card,.learning-grade-card{transition:none}.goal-card:hover,.program-card:hover,.gallery-card:hover,.gallery-card:hover img,.learning-card:hover,.learning-card.is-active,.learning-grade-card:hover,.learning-grade-card[aria-pressed="true"]{transform:none}}
 </style>
