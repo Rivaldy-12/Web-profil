@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panitia PPDB | SD Negeri 133 Palembang</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#14213d;background:#f2f5fb}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px}
+    main{max-width:980px;margin:0 auto}
+    h1{font-size:clamp(1.6rem,4vw,2.2rem)}
+    .panel,.record{padding:22px;border:1px solid #dce3f0;border-radius:16px;background:#fff;box-shadow:0 10px 24px #0b1f4d0d}
+    .panel{margin:20px 0}
+    .login{max-width:440px}
+    label{display:block;margin:12px 0 6px;font-weight:700}
+    input,select,textarea,button{width:100%;min-height:44px;padding:10px 12px;border:1px solid #c8d2e3;border-radius:9px;font:inherit}
+    textarea{min-height:90px;resize:vertical}
+    button{margin-top:12px;border:0;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap}
+    .toolbar button{width:auto;min-width:120px}
+    .notice{min-height:1.5em;color:#33415c}
+    .notice.error{color:#b42318}
+    .record{margin:14px 0}
+    .record h2{margin:0;font-size:1.15rem}
+    .record-head{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .record time{color:#53627e}
+    details{margin:16px 0}
+    pre{max-height:420px;overflow:auto;padding:14px;border-radius:10px;background:#f2f5fb;white-space:pre-wrap;overflow-wrap:anywhere}
+    .record-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+    [hidden]{display:none!important}
+    @media(max-width:600px){body{padding:14px}.record-controls{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Dashboard Panitia PPDB</h1>
+  <p>SD Negeri 133 Palembang · Tahun Pelajaran 2027/2028</p>
+  <p class="notice" id="notice" role="status" aria-live="polite">Memeriksa konfigurasi layanan…</p>
+  <form class="panel login" id="login-form" hidden>
+    <h2>Masuk panitia</h2>
+    <label for="admin-email">Email panitia</label>
+    <input id="admin-email" type="email" autocomplete="username" required>
+    <label for="admin-password">Kata sandi</label>
+    <input id="admin-password" type="password" autocomplete="current-password" required>
+    <button id="login-button" type="submit">Masuk</button>
+  </form>
+  <section id="dashboard" hidden>
+    <div class="toolbar">
+      <button id="refresh-button" type="button">Muat ulang data</button>
+      <button id="logout-button" type="button">Keluar</button>
+    </div>
+    <div id="records" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+var notice=document.getElementById("notice");
+var loginForm=document.getElementById("login-form");
+var loginButton=document.getElementById("login-button");
+var dashboard=document.getElementById("dashboard");
+var records=document.getElementById("records");
+var config=null;
+var accessToken="";
+function setNotice(message,isError){
+  notice.textContent=message;
+  notice.classList.toggle("error",Boolean(isError));
+}
+async function responseJson(response){
+  try{return await response.json()}
+  catch(error){throw new Error("Respons server tidak dapat dibaca.")}
+}
+async function loadRecords(){
+  setNotice("Memuat data pendaftar…",false);
+  var response;
+  try{
+    response=await fetch("/api/registrations",{headers:{Authorization:"Bearer "+accessToken,Accept:"application/json"},cache:"no-store"});
+  }catch(error){
+    setNotice("Koneksi ke server tidak tersedia.",true);
+    return;
+  }
+  var result;
+  try{result=await responseJson(response)}
+  catch(error){setNotice(error.message,true);return}
+  if(!response.ok){
+    if(response.status===401||response.status===403){accessToken="";dashboard.hidden=true;loginForm.hidden=false}
+    setNotice(result.error||"Data pendaftar tidak dapat dimuat.",true);
+    return;
+  }
+  renderRecords(result.registrations||[]);
+  setNotice("Data pendaftar berhasil dimuat.",false);
+}
+function makeElement(tag,className,text){
+  var element=document.createElement(tag);
+  if(className)element.className=className;
+  if(text!==undefined)element.textContent=text;
+  return element;
+}
+function renderRecords(items){
+  records.replaceChildren();
+  if(!items.length){
+    records.appendChild(makeElement("p","panel","Belum ada pendaftar."));
+    return;
+  }
+  items.forEach(function(item){
+    var card=makeElement("article","record");
+    var head=makeElement("div","record-head");
+    head.appendChild(makeElement("h2","",item.registration_number||"Nomor belum tersedia"));
+    head.appendChild(makeElement("time","",new Date(item.created_at).toLocaleString("id-ID")));
+    card.appendChild(head);
+    card.appendChild(makeElement("p","","Diproses terakhir: "+new Date(item.updated_at).toLocaleString("id-ID")+(item.reviewer_name?" · Petugas: "+item.reviewer_name:"")));
+    var details=document.createElement("details");
+    details.appendChild(makeElement("summary","","Lihat data calon peserta didik dan keluarga"));
+    var data=makeElement("pre","",JSON.stringify({
+      calon_peserta_didik:item.applicant,
+      orang_tua_wali:item.parents,
+      data_tambahan:item.additional,
+      kelengkapan_berkas:item.documents,
+      pernyataan_disetujui:item.declaration,
+      persetujuan_data:item.privacy_consent
+    },null,2));
+    details.appendChild(data);
+    card.appendChild(details);
+    var controls=makeElement("div","record-controls");
+    var statusWrap=makeElement("div","");
+    var statusLabel=makeElement("label","","Status pendaftaran");
+    var status=document.createElement("select");
+    status.id="registration-status-"+item.id;
+    statusLabel.htmlFor=status.id;
+    statusWrap.appendChild(statusLabel);
+    [["Dalam Proses","Dalam Proses"],["Diterima","Diterima"],["Ditolak","Ditolak"]].forEach(function(option){
+      var choice=document.createElement("option");choice.value=option[0];choice.textContent=option[1];status.appendChild(choice);
+    });
+    status.value=item.status;
+    statusWrap.appendChild(status);
+    controls.appendChild(statusWrap);
+    var reviewerWrap=makeElement("div","");
+    var reviewerLabel=makeElement("label","","Nama petugas");
+    var reviewer=document.createElement("input");reviewer.id="reviewer-name-"+item.id;reviewer.type="text";reviewer.maxLength=120;reviewer.required=true;reviewer.value=item.reviewer_name||"";reviewerLabel.htmlFor=reviewer.id;
+    reviewerWrap.appendChild(reviewerLabel);
+    reviewerWrap.appendChild(reviewer);
+    controls.appendChild(reviewerWrap);
+    var notesWrap=makeElement("div","");
+    var notesLabel=makeElement("label","","Catatan panitia");
+    var notes=document.createElement("textarea");notes.id="admin-notes-"+item.id;notes.maxLength=2000;notes.value=item.admin_notes||"";notesLabel.htmlFor=notes.id;
+    notesWrap.appendChild(notesLabel);
+    notesWrap.appendChild(notes);
+    controls.appendChild(notesWrap);
+    card.appendChild(controls);
+    var save=makeElement("button","","Simpan perubahan");
+    save.type="button";
+    save.addEventListener("click",async function(){
+      save.disabled=true;
+      setNotice("Menyimpan perubahan…",false);
+      var response;
+      try{
+        response=await fetch("/api/registrations",{method:"PATCH",headers:{"Content-Type":"application/json","Accept":"application/json",Authorization:"Bearer "+accessToken},body:JSON.stringify({id:item.id,status:status.value,reviewer_name:reviewer.value,admin_notes:notes.value})});
+      }catch(error){
+        setNotice("Koneksi ke server gagal; perubahan belum dapat dipastikan.",true);
+        save.disabled=false;
+        return;
+      }
+      var result;
+      try{result=await responseJson(response)}
+      catch(error){setNotice(error.message,true);save.disabled=false;return}
+      if(!response.ok){setNotice(result.error||"Perubahan tidak dapat disimpan.",true);save.disabled=false;return}
+      item.status=result.registration.status;
+      item.reviewer_name=result.registration.reviewer_name;
+      item.admin_notes=result.registration.admin_notes;
+      setNotice("Perubahan pendaftar berhasil disimpan.",false);
+      save.disabled=false;
+    });
+    card.appendChild(makeElement("p","notice","Tanda tangan petugas dilakukan pada dokumen fisik jika diperlukan."));
+    card.appendChild(save);
+    records.appendChild(card);
+  });
+}
+async function loadConfig(){
+  var response;
+  try{response=await fetch("/api/config",{cache:"no-store",headers:{Accept:"application/json"}})}
+  catch(error){setNotice("Layanan panitia tidak dapat dihubungi.",true);return}
+  var result;
+  try{result=await responseJson(response)}
+  catch(error){setNotice(error.message,true);return}
+  if(!response.ok){setNotice(result.error||"Konfigurasi panitia belum tersedia.",true);return}
+  config=result;
+  loginForm.hidden=false;
+  setNotice("Masuk menggunakan akun panitia yang telah diotorisasi sekolah.",false);
+}
+loginForm.addEventListener("submit",async function(event){
+  event.preventDefault();
+  loginButton.disabled=true;
+  setNotice("Memeriksa akun panitia…",false);
+  var response;
+  try{
+    response=await fetch(config.supabaseUrl+"/auth/v1/token?grant_type=password",{
+      method:"POST",
+      headers:{apikey:config.anonKey,"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({email:document.getElementById("admin-email").value.trim(),password:document.getElementById("admin-password").value})
+    });
+  }catch(error){
+    setNotice("Layanan autentikasi tidak dapat dihubungi.",true);
+    loginButton.disabled=false;
+    return;
+  }
+  var result;
+  try{result=await responseJson(response)}
+  catch(error){setNotice(error.message,true);loginButton.disabled=false;return}
+  if(!response.ok||!result.access_token){
+    setNotice("Email atau kata sandi tidak valid, atau akun panitia belum aktif.",true);
+    loginButton.disabled=false;
+    return;
+  }
+  accessToken=result.access_token;
+  document.getElementById("admin-password").value="";
+  loginForm.hidden=true;
+  dashboard.hidden=false;
+  loginButton.disabled=false;
+  await loadRecords();
+});
+document.getElementById("refresh-button").addEventListener("click",loadRecords);
+document.getElementById("logout-button").addEventListener("click",function(){
+  accessToken="";
+  records.replaceChildren();
+  dashboard.hidden=true;
+  loginForm.hidden=false;
+  setNotice("Anda telah keluar dari dashboard panitia.",false);
+});
+loadConfig();
+</script>
+</body>
+</html>
